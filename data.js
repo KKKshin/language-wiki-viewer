@@ -1,0 +1,295 @@
+window.WIKI_DATA = (() => {
+const PIE={
+ id:'pie',group:'de-en',sources:[],relatedTrees:[],name:'印欧祖語 *pleu- とゲルマン語派',title:'印欧語派：*pleu-「流れる・泳ぐ」',subtitle:'再建形と語派ごとの対応。破線は高地ドイツ語子音推移の経路。',
+ stages:['印欧祖語','PIE 派生形','ゲルマン祖語','古英語・古高ドイツ語','中英語・中高ドイツ語','現代語'],
+ branches:[['all','すべてのブランチ'],['flow','*plōw- → flow'],['d-extension','*pleud- / *plud- → fleet・fließen'],['float','*plud- → float'],['flood','*plōw-tu-? → flood・Flut'],['high-german','高地ドイツ語子音推移']],
+ notes:'語源資料は再建表記に揺れがあります。*plōw-tu- は指定された作業形として表示し、辞書で一般的な「*pleu- の接尾辞付き形」と区別します。',
+ references:[['UT Austin Indo-European Lexicon: *pleu-','https://lrc.la.utexas.edu/lex/master/1536'],['Etymonline: flow','https://www.etymonline.com/word/flow'],['Etymonline: float','https://www.etymonline.com/word/float'],['Etymonline: flood','https://www.etymonline.com/word/flood'],['University of Göttingen: sound changes','https://langeslag.uni-goettingen.de/ling18/handouts/08_Summary.of.Sound.Changes.pdf']],
+ nodes:[
+  {id:'pleu',label:'PIE *pleu- / *plew-',stage:0,y:345,branch:'root',description:'「流れる・泳ぐ」など。*plew- は依頼にあった表記異形。諸語に見られる反射形から再建される語根。',rules:['PIE の語根形。'],cognates:['Greek πλέω (pléō)「航行する・泳ぐ」','Latin pluere「雨が降る」']},
+  {id:'plow',label:'PIE *plōw-',stage:1,y:120,branch:'flow',description:'*pleu- の長母音 o 階梯とされる派生形。再建の詳しい分析には資料差があります。',rules:['*pleu- の長母音階梯（語源辞典の分析）。'],cognates:['*plōw- → PGmc *flōaną → flow','flow ↔ Dutch vloeien']},
+  {id:'pleud',label:'PIE *pleud- / *plud-',stage:1,y:310,branch:'d-extension',description:'*pleu- に歯音要素が付いた拡張形として提示される。*pleud- と *plud- など表記・母音階梯に異形があります。',rules:['PIE *p → PGmc *f（グリムの法則）。','PIE *d → PGmc *t（グリムの法則）。'],cognates:['fleet ↔ fließen（PGmc *fleutaną 系）','float は同じ語根の拡張形として比較']},
+  {id:'plowtu',label:'PIE *plōw-tu-?',stage:1,y:550,branch:'flood',description:'依頼で指定された作業形。資料によっては *pleu- の接尾辞付き形とだけ記し、この完全な形を採らないため疑問符付きで表示。',rules:['語根 *pleu- に名詞形成要素が付く分析。形の詳細は要照合。'],cognates:['flood ↔ German Flut']},
+  {id:'pgflow',label:'PGmc *flōaną',stage:2,y:120,branch:'flow',description:'ゲルマン祖語の「流れる」。PIE *p がゲルマン祖語で *f になった形。',rules:['PIE *p → PGmc *f（グリムの法則）。'],cognates:['Old English flōwan → flow','German fließen は別の拡張枝と関連']},
+  {id:'pgfleet',label:'PGmc *fleutaną',stage:2,y:300,branch:'d-extension',description:'「浮く・流れる」。英語 fleet とドイツ語 fließen の古い対応形を含む枝。',rules:['PIE *p → PGmc *f（グリムの法則）。','PIE *d → PGmc *t（グリムの法則）。'],cognates:['Old English fleotan → fleet','Old High German fliozan → fließen']},
+  {id:'pgfloat',label:'PGmc *flotaną',stage:2,y:405,branch:'float',description:'「浮く」。Etymonline はこれを PIE *plud-（*pleu- の拡張形）に結び付ける。',rules:['PIE *p → PGmc *f（グリムの法則）。','PIE *d → PGmc *t（グリムの法則）。'],cognates:['Old English flotian → float','Old Norse flota は比較形']},
+  {id:'pgflood',label:'PGmc *flōduz',stage:2,y:555,branch:'flood',description:'「流れる水・洪水」。English flood と German Flut の共通ゲルマン祖語形。PIE *pleu- の接尾辞付き形とされます。',rules:['PIE *p → PGmc *f（グリムの法則）。','PGmc *d → OHG *t（高地ドイツ語子音推移）。'],cognates:['Old English flōd → flood','Old High German fluot → Flut']},
+  {id:'oe-flow',label:'OE flōwan',stage:3,y:120,branch:'flow',description:'古英語の動詞「流れる」。',rules:['PGmc *flōaną → OE flōwan。'],cognates:['flow ↔ Dutch vloeien']},
+  {id:'oe-fleet',label:'OE fleotan',stage:3,y:270,branch:'d-extension',description:'古英語「浮く・流れる」。現代英語 fleet の語源。',rules:['PGmc *fleutaną → OE fleotan。'],cognates:['fleet ↔ German fließen（同系の古い形）']},
+  {id:'ohg-fliozan',label:'OHG fliozan',stage:3,y:350,branch:'d-extension',description:'古高ドイツ語「流れる」。PGmc *t は高地ドイツ語子音推移で OHG z（/ts/）に対応。',rules:['PGmc *t → OHG z（高地ドイツ語子音推移）。'],cognates:['fleet ↔ fließen','water ↔ Wasser','eat ↔ essen'],highGerman:true},
+  {id:'oe-float',label:'OE flotian',stage:3,y:425,branch:'float',description:'古英語「浮く」。',rules:['PGmc *flotaną → OE flotian。'],cognates:['float ↔ Old Norse flota']},
+  {id:'oe-flood',label:'OE flōd',stage:3,y:555,branch:'flood',description:'古英語名詞。英語 flood はこの語形を継承。',rules:['PGmc *flōduz → OE flōd。'],cognates:['flood ↔ German Flut']},
+  {id:'ohg-fluot',label:'OHG fluot',stage:3,y:635,branch:'flood',description:'古高ドイツ語の対応形。PGmc *d が高地ドイツ語子音推移で OHG t になった例。',rules:['PGmc *d → OHG t（高地ドイツ語子音推移）。'],cognates:['flood ↔ Flut','day ↔ Tag','do ↔ tun'],highGerman:true},
+  {id:'me-flow',label:'ME flowen',stage:4,y:120,branch:'flow',description:'中英語の継承形。',rules:['OE flōwan → ME flowen。'],cognates:['flow ↔ Dutch vloeien']},
+  {id:'mhg-vliezen',label:'MHG vlieȥen',stage:4,y:350,branch:'d-extension',description:'中高ドイツ語の形。OHG の z 系表記を継承。',rules:['OHG fliozan → MHG vlieȥen。'],cognates:['fleet ↔ fließen'],highGerman:true},
+  {id:'modern-flow',label:'English flow',stage:5,y:120,branch:'flow',description:'古英語 flōwan に由来する現代英語の動詞。',rules:['PIE *p → PGmc *f（グリムの法則）。','*plōw- → PGmc *flōaną → OE flōwan → flow。'],cognates:['flow ↔ Dutch vloeien']},
+  {id:'modern-fleet',label:'English fleet',stage:5,y:260,branch:'d-extension',description:'「浮く・流れる」から「速く動く・船団」などに意味が展開した語。',rules:['PIE *p → PGmc *f（グリムの法則）。','PIE *d → PGmc *t（グリムの法則）。'],cognates:['fleet ↔ German fließen（関連語）']},
+  {id:'modern-float',label:'English float',stage:5,y:425,branch:'float',description:'PGmc *flotaną と古英語 flotian に続く語。',rules:['PIE *p → PGmc *f（グリムの法則）。','PIE *d → PGmc *t（グリムの法則）。'],cognates:['float ↔ Old Norse flota']},
+  {id:'modern-flood',label:'English flood',stage:5,y:530,branch:'flood',description:'OE flōd を継承する名詞。German Flut とゲルマン祖語形を共有。',rules:['PIE *pleu- の接尾辞付き形 → PGmc *flōduz → OE flōd。'],cognates:['flood ↔ German Flut']},
+  {id:'modern-flies',label:'German fließen',stage:5,y:330,branch:'d-extension',description:'OHG fliozan、MHG vlieȥen に続く。現代綴り ß は長母音・二重母音の後。',rules:['PGmc *t → OHG z（/ts/）→ 後代の /s/。','現代綴りは fließen（ß）。'],cognates:['fleet ↔ fließen','water ↔ Wasser','eat ↔ essen'],highGerman:true},
+  {id:'modern-fluss',label:'German Fluss',stage:5,y:400,branch:'d-extension',description:'fließen と同じ語根の名詞。短母音の後なので ss で綴る。',rules:['PGmc *t → OHG z 系の反映 → 現代語 ss。','ß/ss の違いは現代正書法で母音の長短に対応。'],cognates:['fleet ↔ Fluss（関連語）','fließen ↔ Fluss'],highGerman:true},
+  {id:'modern-flut',label:'German Flut',stage:5,y:635,branch:'flood',description:'OHG fluot に続く。PGmc *d が高地ドイツ語子音推移で t になった語。',rules:['PGmc *d → OHG t（高地ドイツ語子音推移）。'],cognates:['flood ↔ Flut','day ↔ Tag','do ↔ tun'],highGerman:true}
+ ],
+ edges:[
+  ['pleu','plow','長母音階梯','flow'],['pleu','pleud','歯音拡張形','d-extension'],['pleu','plowtu','接尾辞付き形（再建に揺れ）','flood'],
+  ['plow','pgflow','*p → *f','flow'],['pleud','pgfleet','*p → *f; *d → *t','d-extension'],['pleud','pgfloat','*p → *f; *d → *t','float'],['plowtu','pgflood','接尾辞形（分析差あり）','flood'],
+  ['pgflow','oe-flow','継承','flow'],['oe-flow','me-flow','継承','flow'],['me-flow','modern-flow','継承','flow'],
+  ['pgfleet','oe-fleet','継承','d-extension'],['oe-fleet','modern-fleet','継承','d-extension'],['pgfleet','ohg-fliozan','*t → OHG z /ts/','d-extension',true],['ohg-fliozan','mhg-vliezen','OHG z 系を継承','d-extension',true],['mhg-vliezen','modern-flies','/ts/ → /s/; 現代綴り ß','d-extension',true],['ohg-fliozan','modern-fluss','名詞化・同語根; ss','d-extension',true],
+  ['pgfloat','oe-float','継承','float'],['oe-float','modern-float','継承','float'],
+  ['pgflood','oe-flood','英語側: d を保持','flood'],['oe-flood','modern-flood','継承','flood'],['pgflood','ohg-fluot','*d → OHG t','flood',true],['ohg-fluot','modern-flut','継承','flood',true]
+ ].map(e=>({from:e[0],to:e[1],label:e[2],branch:e[3],highlight:!!e[4]}))
+};
+const HANZI={
+ id:'hanzi',group:'kanji',sources:['raw/articles/【矢作詩子さん】「詩子先生の漢字教室」(7) ｜ 漢字をきわめ、教える力へ 漢字教育士資格認定WEB講座 (2026_12_29 0：15：37).html','raw/articles/【矢作詩子さん】「詩子先生の漢字教室」(7) ｜ 漢字をきわめ、教える力へ 漢字教育士資格認定WEB講座 (2026_12_29 0：15：37).txt','raw/articles/【難読】“がいろう”ってなに？ 「外郎」の正しい読み方｜「マイナビウーマン」 (2026_12_28 23：54：45).html','raw/articles/【難読】“がいろう”ってなに？ 「外郎」の正しい読み方｜「マイナビウーマン」 (2026_12_28 23：54：45).txt','raw/images/ういろう.jpg','raw/images/ういろう.txt'],relatedTrees:[{id:'sino-korean-lyrics',label:'韓国語の漢字語：점점・기억・욕심・자유',reason:'日本語・韓国語・台湾華語の漢字音を並べ、各言語の音分類と語義差を比較する共通構成。'},{id:'bigbang-loser-sino-words',label:'BIGBANG「LOSER」の漢字語比較',reason:'韓国漢字音と日本語・台湾華語の字音を対照する漢字語圏の比較。語源や個別の音韻変化が同一という意味ではない。'}],name:'漢字「外」：日本語・韓国語・台湾華語',title:'漢字「外」：字源から各言語の字音へ',subtitle:'音の系統分類を分けて表示。矢印は比較上の分岐で、一直線の音変化を意味しません。',
+ stages:['字源・上古音','中古中国語','日本語の受容音','韓国語・台湾華語'],
+ branches:[['all','すべてのブランチ'],['goon','日本語・呉音'],['kanon','日本語・漢音'],['toon','日本語・唐音（宋音）'],['korean','韓国漢字音'],['taiwan','台湾華語・現代標準音']],
+ notes:'外の中古音再構形は Baxter 表記 *ŋwajH を参考値として表示。上古音はこのビューアでは未確認。字音枝は比較図であり、すべてが同一時点に同じ形で借用されたという主張ではありません。',
+ references:[['矢作詩子「詩子先生の漢字教室」','https://kanjikyoikushi.jp/column/column_20150311_yahagi.html'],['台湾教育部《國語小字典》','https://dict.mini.moe.edu.tw/SearchIndex/word_detail?breadcrumbs=Search_%E5%A4%96_one&dictSearchField=%E5%A4%96&wordID=D0000953'],['台湾教育部《異體字字典》','https://dict.variants.moe.edu.tw/dictView.jsp?ID=-9058&la=0'],['国立国語院 韓国語基礎辞典「외국」','https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=68121&nation=eng']],
+ nodes:[
+  {id:'wai-graph',label:'漢字「外」\n字源: 説文「遠也」',stage:0,y:350,branch:'root',description:'台湾教育部《異體字字典》は「外」を夕部に置き、《説文解字》の「遠也」と夕に卜する解釈を紹介。字形分類を象形・会意・形声のどれかに断定しない。上古音再構形は未確認。',rules:['字源解釈: 《説文解字》「遠也」（台湾教育部字典の引用）。','上古中国語再構音: このデータセットでは未確認。'],cognates:['外國（日本語 がいこく / 韓国語 외국 / 台湾華語 wàiguó）']},
+  {id:'mc-wai',label:'中古中国語 外\n*ŋwajH',stage:1,y:350,branch:'common',description:'Baxter 系の再構表記を参考値として表示。各受容音の唯一の直接祖形と断定せず、漢字音比較の基準ノードとして置く。',rules:['中古中国語再構形（参考表記）: *ŋwajH。','上古音との詳細な対応は本ビューアのデータで未確認。'],cognates:['外科（呉音）・外国（漢音）・外郎（唐音）','외국（韓国漢字音）・wàiguó（台湾華語）']},
+  {id:'goon',label:'日本語【呉音】\nゲ',stage:2,y:155,branch:'goon',description:'日本漢字音の呉音。「外科（げか）」の外。',rules:['【呉音】ゲ。中古中国語からの受容層に分類される伝統的漢字音。'],cognates:['外科（げか）']},
+  {id:'kanon',label:'日本語【漢音】\nガイ',stage:2,y:350,branch:'kanon',description:'日本漢字音の漢音。「外国（がいこく）」「外部（がいぶ）」の外。',rules:['【漢音】ガイ。唐代長安系の読みとして整理される日本漢字音層。'],cognates:['外国（がいこく）','外部（がいぶ）']},
+  {id:'toon',label:'日本語【唐音（宋音）】\nウイ',stage:2,y:545,branch:'toon',description:'日本漢字音の唐音（宋音）。「外郎（ういろう）」の外。記事は宋・元・明・清期の南方音を含む分類として説明。',rules:['【唐音（宋音）】ウイ。「外郎（ういろう）」。','「唐音」は唐代だけに限定される名称ではない。'],cognates:['外郎（ういろう）']},
+  {id:'korean-wai',label:'韓国語【韓国漢字音】\n외 / [웨]',stage:3,y:255,branch:'korean',description:'「外」の韓国漢字音は 외。語「외국（外國）」では辞書に [외국] と [웨국] の発音が示される。',rules:['【韓国漢字音】외。中古中国語との規則的対応は一般研究で扱われるが、このノードでは個別の層を確定しない。'],cognates:['외국（外国）','외부（外部）']},
+  {id:'taiwan-wai',label:'台湾華語【現代標準音】\nwài / ㄨㄞˋ',stage:3,y:465,branch:'taiwan',description:'台湾教育部辞典の「外」の現代標準音。語例は外國 wàiguó（ㄨㄞˋ ㄍㄨㄛˊ）。この項目では文白異読を確認していない。',rules:['【台湾華語音（現代標準音）】wài / ㄨㄞˋ。','文白異読: このデータセットでは未確認。'],cognates:['外國 wàiguó（ㄨㄞˋ ㄍㄨㄛˊ）','外來語 wàiláiyǔ（ㄨㄞˋ ㄌㄞˊ ㄩˇ）']}
+ ],
+ edges:[
+  {from:'wai-graph',to:'mc-wai',label:'中古音の再構（参考）',branch:'common'},
+  {from:'mc-wai',to:'goon',label:'日本漢字音・呉音',branch:'goon'},
+  {from:'mc-wai',to:'kanon',label:'日本漢字音・漢音',branch:'kanon'},
+  {from:'mc-wai',to:'toon',label:'日本漢字音・唐音',branch:'toon'},
+  {from:'mc-wai',to:'korean-wai',label:'韓国漢字音との対応',branch:'korean'},
+  {from:'mc-wai',to:'taiwan-wai',label:'現代標準音までの歴史的推移',branch:'taiwan'}
+ ]
+};
+const SINO_KOREAN={
+ id:'sino-korean-lyrics',group:'kanji',sources:[],relatedTrees:[{id:'hanzi',label:'漢字「外」：日本語・韓国語・台湾華語',reason:'日本語・韓国語・台湾華語の漢字音を並べ、各言語の音分類と語義差を比較する共通構成。'}],name:'韓国語の漢字語：점점・기억・욕심・자유',title:'歌詞に見つかった漢字語：韓国語・日本語・台湾華語',subtitle:'同じ漢字を共有する語の比較。発音の枝は各言語の現代音で、語源上の直接借用経路を示すものではありません。',
+ stages:['漢字・構成','中古中国語の比較','韓国漢字音','日本語の音','台湾華語音'],
+ branches:[['all','すべてのブランチ'],['jeomjeom','점점・漸漸'],['gieok','기억・記憶'],['yoksim','욕심・欲心'],['jayu','자유・自由']],
+ notes:'歌詞本文は保存・表示せず、抽出した語彙だけを比較しています。中古中国語の語ごとの再構音、漢字の字源分類、日本語の個別字音層はこの初期データでは未確認。各枝は対応する表記・語の比較であり、韓国語が台湾華語や日本語から直接借用したという意味ではありません。',
+ references:[['Genius: HENRY LAU – Trap Lyrics','https://genius.com/Henry-lau-trap-lyrics'],['韓国国立国語院「욕심」','https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=67868'],['台湾教育部「漸漸」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=93692&la=0&powerMode=0'],['台湾教育部「記憶」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=88700&la=0&powerMode=0'],['台湾教育部「自由」','https://dict.concised.moe.edu.tw/dictView.jsp?ID=36920&la=0&powerMode=0'],['台湾教育部「慾」異体字資料','https://dict.variants.moe.edu.tw/dictView.jsp?ID=22268&la=0'],['日本語「漸漸」','https://kotobank.jp/word/%E6%BC%B8%E6%BC%B8-550432'],['日本漢字「憶」','https://www.kanjipedia.jp/kanji/0000556600'],['日本語「欲心」','https://www.kanjipedia.jp/kotoba/0006996800']],
+ nodes:[
+  {id:'sj-root',label:'漸漸・점점',stage:0,y:90,branch:'jeomjeom',description:'漢字語「漸漸」。韓国語 점점 は「だんだん、次第に」。',rules:['漸＝「しだいに、ようやく」の意。字源・再構音は未確認。'],cognates:['日本語 漸漸（ぜんぜん。現代では文語的）','台湾華語 漸漸 jiànjiàn']},
+  {id:'sj-mc',label:'漸漸（中古音比較）',stage:1,y:90,branch:'jeomjeom',description:'同じ漢字表記をもつ語の比較ノード。個別の中古中国語再構形は未確認。',rules:['中古中国語の再構形は未確認。'],cognates:['意味：徐々に・だんだん']},
+  {id:'sj-ko',label:'韓国漢字音【韓国漢字音】\n점점 jeomjeom',stage:2,y:90,branch:'jeomjeom',description:'韓国語 점점。漢字ごとの音は 점（漸）＋ 점（漸）。',rules:['【韓国漢字音】점 + 점。中古中国語との個別対応は未確認。'],cognates:['「だんだん、次第に」']},
+  {id:'sj-ja',label:'日本語【呉音】\nぜんぜん',stage:3,y:90,branch:'jeomjeom',description:'日本語の漸漸（ぜんぜん）。古風・文語的な用法。漸のゼンは呉音として辞書に記載される。',rules:['【呉音】漸＝ゼン。代表例：漸減・漸進・漸漸。'],cognates:['日常表現：だんだん・徐々に']},
+  {id:'sj-tw',label:'台湾華語【現代標準音】\njiànjiàn / ㄐㄧㄢˋ ㄐㄧㄢˋ',stage:4,y:90,branch:'jeomjeom',description:'台湾華語の漸漸。ピンイン jiànjiàn、注音 ㄐㄧㄢˋ ㄐㄧㄢˋ。',rules:['【台湾華語音（現代標準音）】jiàn + jiàn。文白異読は未確認。'],cognates:['「次第に、だんだん」']},
+  {id:'gy-root',label:'記憶・기억',stage:0,y:245,branch:'gieok',description:'漢字語「記憶」。韓国語 기억 は「記憶、覚えていること」。',rules:['記＝しるす・おぼえる、憶＝おぼえる。字源・再構音は未確認。'],cognates:['日本語 記憶（きおく）','台湾華語 記憶 jìyì']},
+  {id:'gy-mc',label:'記憶（中古音比較）',stage:1,y:245,branch:'gieok',description:'同じ漢字表記をもつ語の比較ノード。個別の中古中国語再構形は未確認。',rules:['中古中国語の再構形は未確認。'],cognates:['記＋憶：二字とも意味要素を持つ語']},
+  {id:'gy-ko',label:'韓国漢字音【韓国漢字音】\n기억 gieok',stage:2,y:245,branch:'gieok',description:'韓国語 기억。漢字ごとの音は 기（記）＋ 억（憶）。',rules:['【韓国漢字音】기 + 억。中古中国語との個別対応は未確認。'],cognates:['「記憶」']},
+  {id:'gy-ja',label:'日本語【漢音＋呉音】\n記＝キ・憶＝オク',stage:3,y:245,branch:'gieok',description:'日本語 記憶（きおく）。記＝キは漢音、憶＝オクは呉音として辞書に記載される。',rules:['記【漢音】キ。代表例：記録・記憶。','憶【呉音】オク。代表例：記憶・追憶。'],cognates:['「覚えていること」']},
+  {id:'gy-tw',label:'台湾華語【現代標準音】\njìyì / ㄐㄧˋ ㄧˋ',stage:4,y:245,branch:'gieok',description:'台湾華語 記憶。ピンイン jìyì、注音 ㄐㄧˋ ㄧˋ。',rules:['【台湾華語音（現代標準音）】jì + yì。'],cognates:['「記憶、記念」']},
+  {id:'yo-root',label:'欲心・욕심',stage:0,y:400,branch:'yoksim',description:'韓国語 욕심。欲心／慾心と表記され、「欲、望み」、文脈により「欲張りな気持ち」。',rules:['欲＝のぞむ、心＝こころ。欲／慾は異体・通用関係に注意。字源・再構音は未確認。'],cognates:['日本語 欲心（よくしん。一般には欲望など）','台湾華語では欲望／慾望が自然']},
+  {id:'yo-mc',label:'欲心（中古音比較）',stage:1,y:400,branch:'yoksim',description:'欲／慾＋心の表記比較。個別の中古中国語再構形は未確認。',rules:['中古中国語の再構形は未確認。'],cognates:['欲・慾は台湾教育部資料で通用・異体関係が示される']},
+  {id:'yo-ko',label:'韓国漢字音【韓国漢字音】\n욕심 yoksim',stage:2,y:400,branch:'yoksim',description:'韓国語 욕심。韓国国立国語院辞典は欲心・慾心の表記を掲げる。',rules:['【韓国漢字音】욕（欲／慾） + 심（心）。'],cognates:['「欲、欲張りな気持ち」']},
+  {id:'yo-ja',label:'日本語【漢音】\nよくしん',stage:3,y:400,branch:'yoksim',description:'日本語 欲心（よくしん）。現代の一般的な語彙では「欲望」などがよく使われる。',rules:['【漢音】欲＝ヨク、心＝シン。代表例：欲心・欲望。'],cognates:['韓国語と字面は対応するが使用頻度・語感に差']},
+  {id:'yo-tw',label:'台湾華語【現代標準音】\nyùxīn / ㄩˋ ㄒㄧㄣ',stage:4,y:400,branch:'yoksim',description:'文字ごとの現代標準音は 欲／慾 yù + 心 xīn。台湾華語では欲望／慾望が自然な比較語。',rules:['【台湾華語音（現代標準音）】欲／慾 yù、心 xīn。'],cognates:['欲望／慾望 yùwàng（ㄩˋ ㄨㄤˋ）']},
+  {id:'ja-root',label:'自由・자유',stage:0,y:555,branch:'jayu',description:'漢字語「自由」。韓国語 자유 は「自由」。',rules:['自＝みずから、由＝よる・理由。字源・再構音は未確認。'],cognates:['日本語 自由（じゆう）','台湾華語 自由 zìyóu']},
+  {id:'ja-mc',label:'自由（中古音比較）',stage:1,y:555,branch:'jayu',description:'同じ漢字表記をもつ語の比較ノード。個別の中古中国語再構形は未確認。',rules:['中古中国語の再構形は未確認。'],cognates:['二字とも各言語で同じ漢字を用いる']},
+  {id:'ja-ko',label:'韓国漢字音【韓国漢字音】\n자유 jayu',stage:2,y:555,branch:'jayu',description:'韓国語 자유。漢字ごとの音は 자（自）＋ 유（由）。',rules:['【韓国漢字音】자 + 유。中古中国語との個別対応は未確認。'],cognates:['「自由」']},
+  {id:'ja-ja',label:'日本語【呉音＋漢音】\n自＝ジ・由＝ユウ',stage:3,y:555,branch:'jayu',description:'日本語 自由（じゆう）。自由のジは自の呉音系、由のユウは漢音系として説明される。',rules:['自【呉音】ジ。代表例：自在・自由。','由【漢音】ユウ（イウ）。代表例：由来・自由。'],cognates:['「自らの意思で行えること」']},
+  {id:'ja-tw',label:'台湾華語【現代標準音】\nzìyóu / ㄗˋ ㄧㄡˊ',stage:4,y:555,branch:'jayu',description:'台湾華語 自由。ピンイン zìyóu、注音 ㄗˋ ㄧㄡˊ。',rules:['【台湾華語音（現代標準音）】zì + yóu。'],cognates:['「自由」']}
+ ],
+ edges:['sj','gy','yo','ja'].flatMap((p,i)=>{const y=[90,245,400,555][i],branch=['jeomjeom','gieok','yoksim','jayu'][i];return [[`${p}-root`,`${p}-mc`,'漢字語・中古音は未確認',branch],[`${p}-mc`,`${p}-ko`,'韓国漢字音',branch],[`${p}-mc`,`${p}-ja`,'日本語の字音',branch],[`${p}-mc`,`${p}-tw`,'台湾華語音',branch]].map(e=>({from:e[0],to:e[1],label:e[2],branch:e[3]}))})
+};
+const LOSER_WORDS=[
+ {id:'repeat',y:70,ko:'반복',hanja:'反復',roman:'banbok',ja:'はんぷく',tw:'反覆',pinyin:'fǎnfù',zhuyin:'ㄈㄢˇ ㄈㄨˋ',meaning:'繰り返すこと。台湾華語では通常「反覆」と書く。',jaClass:'日本語【漢音】',twRule:'台湾華語【現代標準音】'},
+ {id:'responsibility',y:145,ko:'책임',hanja:'責任',roman:'chaegim',ja:'せきにん',tw:'責任',pinyin:'zérèn',zhuyin:'ㄗㄜˊ ㄖㄣˋ',meaning:'責任。三言語で意味がよく対応する。',jaClass:'日本語【漢音】',twRule:'台湾華語【現代標準音】'},
+ {id:'ego',y:220,ko:'이기적',hanja:'利己的',roman:'igijeok',ja:'りこてき',tw:'利己的',pinyin:'lìjǐde',zhuyin:'ㄌㄧˋ ㄐㄧˇ ㄉㄜ˙',meaning:'利己的。台湾華語では日常語として「自私的」もよく使う。',jaClass:'日本語【漢音】',twRule:'台湾華語【現代標準音】'},
+ {id:'now',y:295,ko:'지금',hanja:'至今',roman:'jigeum',ja:'今（いま）',tw:'至今',pinyin:'zhìjīn',zhuyin:'ㄓˋ ㄐㄧㄣ',meaning:'韓国語 지금 は「いま」。台湾華語 至今 は「今に至るまで」で意味範囲が異なる。',jaClass:'日本語は通常「今」',twRule:'台湾華語【現代標準音】'},
+ {id:'rush',y:370,ko:'질주',hanja:'疾走',roman:'jilju',ja:'しっそう',tw:'疾走',pinyin:'jí zǒu',zhuyin:'ㄐㄧˊ ㄗㄡˇ',meaning:'速く走ること。三言語で意味が近い。',jaClass:'日本語【漢音】',twRule:'台湾華語【現代標準音】'},
+ {id:'gaze',y:445,ko:'시선',hanja:'視線',roman:'siseon',ja:'しせん',tw:'視線',pinyin:'shìxiàn',zhuyin:'ㄕˋ ㄒㄧㄢˋ',meaning:'視線、目の向き。表記と基本義がよく対応する。',jaClass:'日本語【漢音】',twRule:'台湾華語【現代標準音】'},
+ {id:'regret',y:520,ko:'후회',hanja:'後悔',roman:'huhoe',ja:'こうかい',tw:'後悔',pinyin:'hòuhuǐ',zhuyin:'ㄏㄡˋ ㄏㄨㄟˇ',meaning:'後悔。表記と基本義がよく対応する。',jaClass:'日本語【漢音】',twRule:'台湾華語【現代標準音】'},
+ {id:'wander',y:595,ko:'방황',hanja:'彷徨',roman:'banghwang',ja:'彷徨（ほうこう）／さまよう',tw:'彷徨',pinyin:'fánghuáng',zhuyin:'ㄈㄤˊ ㄏㄨㄤˊ',meaning:'あてもなくさまようこと。日本語では動詞「さまよう」が一般的。',jaClass:'日本語【漢語表記・音分類未確認】',twRule:'台湾華語【現代標準音】'}
+];
+const BIGBANG_LOSER={
+ id:'bigbang-loser-sino-words',group:'kanji',name:'BIGBANG「LOSER」：漢字語8語',title:'BIGBANG「LOSER」から拾った漢字語',subtitle:'歌詞本文は載せず、8語の表記・字音・意味だけを比較。矢印は語形比較で、直接の借用経路を示しません。',
+ stages:['韓国語・漢字','中古音比較','韓国漢字音','日本語','台湾華語'],
+ branches:[['all','すべての語'],...LOSER_WORDS.map(w=>[w.id,`${w.ko}・${w.hanja}`])],
+ sources:['raw/articles/BIGBANG – LOSER Lyrics ｜ Genius Lyrics (2026_12_29 10：22：35).html','raw/articles/BIGBANG – LOSER Lyrics ｜ Genius Lyrics (2026_12_29 10：22：35).txt'],
+ relatedTrees:[{id:'hanzi',label:'漢字「外」：日本語・韓国語・台湾華語',reason:'韓国漢字音と日本語・台湾華語の字音を対照する漢字語圏の比較。語源や個別の音韻変化が同一という意味ではない。'}],
+ notes:'歌詞本文は収録せず、ユーザー提供HTMLから抽出した漢字語8語のみを比較。中古中国語の語ごとの再構音は未確認。日本語の分類は確認できる語だけ示し、確定できない項目は未確認とする。',
+ references:[['Genius: BIGBANG – LOSER Lyrics','https://genius.com/Bigbang-loser-lyrics'],['台湾教育部「責任」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=138218'],['台湾教育部「至今」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=114117&la=0&powerMode=0'],['台湾教育部「視線」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=128415&q=1&word=%E8%A6%96%E7%B7%9A'],['台湾教育部「後悔」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=81427']],
+ nodes:LOSER_WORDS.flatMap(w=>[
+  {id:`${w.id}-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y:w.y,branch:w.id,description:`韓国語 ${w.ko}。対応する漢字表記は ${w.hanja}。`,rules:[`${w.hanja} の字源・中古中国語再構音はこの資料では未確認。`],cognates:[w.meaning]},
+  {id:`${w.id}-mc`,label:`${w.hanja}\n中古音は未確認`,stage:1,y:w.y,branch:w.id,description:`${w.hanja} を比較基準として表示。語ごとの中古中国語再構形・直接借用年代は未確認。`,rules:['比較ノード。歴史的な直接継承を断定しない。'],cognates:[w.meaning]},
+  {id:`${w.id}-ko`,label:`韓国語【韓国漢字音】\n${w.ko} ${w.roman}`,stage:2,y:w.y,branch:w.id,description:`韓国漢字音で ${w.ko} と読む。`,rules:[`【韓国漢字音】${w.roman}。個別の中古中国語との音対応は未確認。`],cognates:[w.hanja]},
+  {id:`${w.id}-ja`,label:`${w.jaClass}\n${w.hanja} ${w.ja}`,stage:3,y:w.y,branch:w.id,description:`日本語の対応表記・表現は「${w.ja}」。`,rules:[w.jaClass==='日本語【漢語表記・音分類未確認】'?'日本語の音分類は未確認。':'日本語の代表的な熟語音として整理。'],cognates:[w.hanja]},
+  {id:`${w.id}-tw`,label:`${w.twRule}\n${w.pinyin} / ${w.zhuyin}`,stage:4,y:w.y,branch:w.id,description:`台湾華語 ${w.tw}。ピンイン ${w.pinyin}、注音 ${w.zhuyin}。`,rules:[`【台湾華語音（現代標準音）】${w.pinyin} / ${w.zhuyin}。文白異読は未確認。`],cognates:[w.meaning]}
+ ]),
+ edges:LOSER_WORDS.flatMap(w=>[
+  {from:`${w.id}-root`,to:`${w.id}-mc`,label:'漢字表記の比較',branch:w.id},
+  {from:`${w.id}-mc`,to:`${w.id}-ko`,label:'韓国漢字音',branch:w.id},
+  {from:`${w.id}-mc`,to:`${w.id}-ja`,label:'日本語の字音・表現',branch:w.id},
+  {from:`${w.id}-mc`,to:`${w.id}-tw`,label:'台湾華語音',branch:w.id}
+ ])
+};
+const DATASETS=[PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER];
+const CHARACTER_LIBRARY={
+ '外':{core:'「そと・ほか」の意。古い字源説明は資料で解釈が異なるため、形声・会意などの分類はここでは断定しない。',ja:'【呉音】ゲ（外科）／【漢音】ガイ（外国・外部）／【唐音（宋音）】ウイ（外郎）',ko:'（외국・外国・외부・外部・외과・外科・외랑・外郎）',tw:'（外國 wàiguó・外部 wàibù・外科 wàikē・外郎 wàiláng）',relatedWords:[]},
+ '漸':{core:'しだいに進む・少しずつ変わる意。字形の成り立ちの細部は未確認。',ja:'【呉音】ゼン（漸進・漸減・漸漸）',ko:'점 jeom（점진・漸進・점감・漸減・점점・漸漸）',tw:'jiàn / ㄐㄧㄢˋ（漸進 jiànjìn・漸減 jiànjiǎn・漸漸 jiànjiàn）',relatedWords:['漸漸','漸進','漸減']},
+ '記':{core:'しるす・おぼえる意。言と音符からなる形声字。',ja:'【漢音】キ（記録・記憶・記述）',ko:'기 gi（기록・記錄・기억・記憶・기술・記述）',tw:'jì / ㄐㄧˋ（記錄 jìlù・記憶 jìyì・記述 jìshù）',relatedWords:['記憶','記録','記述'] },
+ '憶':{core:'心にとどめておぼえる意。心を意味要素とする形声字。',ja:'【呉音】オク（記憶・追憶・憶念）',ko:'억 eok（기억・記憶・추억・追憶・억념・憶念）',tw:'yì / ㄧˋ（記憶 jìyì・追憶 zhuīyì・憶念 yìniàn）',relatedWords:['記憶','追憶','憶念']},
+ '欲':{core:'ほしい・そうしたいと望む意。',ja:'【漢音】ヨク（欲望・欲求・欲心）',ko:'욕 yok（욕망・欲望・욕구・欲求・욕심・欲心）',tw:'yù / ㄩˋ（欲望 yùwàng・欲求 yùqiú・欲心 yùxīn）',relatedWords:['欲心','欲望','欲求']},
+ '慾':{core:'欲と通用する字形。望む心・欲望を表す。',ja:'欲の異体・通用字形。音はヨク（欲望）',ko:'욕 yok（慾心・慾望）',tw:'yù / ㄩˋ（慾望 yùwàng）',relatedWords:['慾心','慾望','欲望']},
+ '心':{core:'こころ・気持ちを表す象形字。',ja:'【漢音・呉音】シン（心情・安心）',ko:'심 sim（욕심・欲心）',tw:'xīn / ㄒㄧㄣ（中心 zhōngxīn）',relatedWords:['欲心','心情','中心']},
+ '自':{core:'みずから・自分。鼻の形をかたどった象形字に由来する。',ja:'【呉音】ジ（自由・自在・自分）',ko:'자 ja（자유・自由・자재・自在・자신・自身）',tw:'zì / ㄗˋ（自由 zìyóu・自在 zìzài・自身 zìshēn）',relatedWords:['自由','自在','自分']},
+ '由':{core:'よる・理由・経由を表す。字源の詳細は資料により説明差がある。',ja:'【漢音】ユウ（由来・自由）',ko:'유 yu（자유・自由）',tw:'yóu / ㄧㄡˊ（自由 zìyóu）',relatedWords:['自由','由来','理由']},
+ '反':{core:'かえす・そむく意。手をそえて反転する形に由来する会意字とされる。',ja:'【漢音】ハン（反復・反対・反覆）',ko:'반 ban（반복・反復・반대・反對）',tw:'fǎn / ㄈㄢˇ（反覆 fǎnfù・反對 fǎnduì）',relatedWords:['反復','反覆','反対']},
+ '復':{core:'もどる・くり返す意。彳を意味要素とする形声字。',ja:'【漢音】フク（反復・復帰・復習）',ko:'복 bok（반복・反復・복귀・復歸・복습・復習）',tw:'fù / ㄈㄨˋ（反覆 fǎnfù・復歸 fùguī・復習 fùxí）',relatedWords:['反復','復帰','復習']},
+ '責':{core:'責める・責任を負わせる意。貝を意味要素とする形声字。',ja:'【漢音】セキ（責任・責務）',ko:'책 chaek（책임・責任）',tw:'zé / ㄗㄜˊ（責任 zérèn）',relatedWords:['責任','責務','責任感']},
+ '任':{core:'まかせる・役目を負う意。人を意味要素とする形声字。',ja:'【漢音】ニン（責任・任務）',ko:'임 im（책임・責任）',tw:'rèn / ㄖㄣˋ（責任 zérèn）',relatedWords:['責任','任務','任意']},
+ '利':{core:'するどい・役に立つ・利益の意。刀を意味要素に含む会意字。',ja:'【漢音】リ（利己・利益）',ko:'리 ri（이기적・利己的）語頭では두음법칙으로 이',tw:'lì / ㄌㄧˋ（利己 lìjǐ）',relatedWords:['利己','利益','利害']},
+ '己':{core:'おのれ・自分を表す。字源分類は諸説があるため未確定。',ja:'【漢音】キ（利己・自己）',ko:'기 gi（이기적・利己的）',tw:'jǐ / ㄐㄧˇ（利己 lìjǐ）',relatedWords:['利己','自己','知己']},
+ '的':{core:'まと・しるしを表す字から、現代語では修飾関係を示す用法へ広がった。',ja:'【漢音】テキ（利己的・目的）',ko:'적 jeok（이기적・利己的）',tw:'de / ㄉㄜ˙（利己的 lìjǐde）',relatedWords:['利己的','目的','的確']},
+ '至':{core:'いたる・到着する意。矢が地に届く形に由来する指事・象形的説明がある。',ja:'【漢音】シ（至今・至急）',ko:'지 ji（지금・至今）',tw:'zhì / ㄓˋ（至今 zhìjīn）',relatedWords:['至今','至急','冬至']},
+ '今':{core:'いま・現在。',ja:'【漢音】キン（今後・古今）',ko:'금 geum（지금・至今）',tw:'jīn / ㄐㄧㄣ（至今 zhìjīn）',relatedWords:['至今','今後','古今']},
+ '疾':{core:'病・速さ・急な動きを表す。',ja:'【漢音】シツ（疾走・疾病）',ko:'질 jil（질주・疾走）',tw:'jí / ㄐㄧˊ（疾走 jí zǒu）',relatedWords:['疾走','疾病','疾風']},
+ '走':{core:'はしる意。古い字形は人が走る姿を表す。',ja:'【漢音】ソウ（疾走・走行）',ko:'주 ju（질주・疾走）',tw:'zǒu / ㄗㄡˇ（疾走 jí zǒu）',relatedWords:['疾走','走行','競走']},
+ '視':{core:'見る・注意して見る意。見を意味要素とする形声字。',ja:'【漢音】シ（視線・視覚）',ko:'시 si（시선・視線）',tw:'shì / ㄕˋ（視線 shìxiàn）',relatedWords:['視線','視覚','視野']},
+ '線':{core:'糸のように細長く続くもの。糸を意味要素とする形声字。',ja:'【漢音】セン（視線・線路）',ko:'선 seon（시선・視線）',tw:'xiàn / ㄒㄧㄢˋ（視線 shìxiàn）',relatedWords:['視線','線路','直線']},
+ '後':{core:'うしろ・あと。行く人の後ろに続く意を表す。',ja:'【漢音】コウ／【呉音】ゴ（後悔・午後）',ko:'후 hu（후회・後悔）',tw:'hòu / ㄏㄡˋ（後悔 hòuhuǐ）',relatedWords:['後悔','午後','後日']},
+ '悔':{core:'くやむ・後から悔いる意。心を意味要素とする形声字。',ja:'【漢音】カイ（後悔・悔恨）',ko:'회 hoe（후회・後悔）',tw:'huǐ / ㄏㄨㄟˇ（後悔 hòuhuǐ）',relatedWords:['後悔','悔恨','懺悔']},
+ '彷':{core:'さまよう・似る意。字源と日本語の字音分類は個別確認が必要。',ja:'彷徨（ほうこう）。音分類は未確認',ko:'방 bang（방황・彷徨）',tw:'fáng / ㄈㄤˊ（彷徨 fánghuáng）',relatedWords:['彷徨','彷彿','彷徨하다']},
+ '徨':{core:'あてもなく歩く意を表す彷徨の構成字。字源の細部は未確認。',ja:'彷徨（ほうこう）。音分類は未確認',ko:'황 hwang（방황・彷徨）',tw:'huáng / ㄏㄨㄤˊ（彷徨 fánghuáng）',relatedWords:['彷徨','彷徨하다']},
+ '瞬':{core:'またたく・きわめて短い時間。目を意味要素とする形声字。',ja:'【漢音】シュン（瞬間・一瞬）',ko:'순 sun（순간・瞬間）',tw:'shùn / ㄕㄨㄣˋ（瞬間 shùnjiān）',relatedWords:['瞬間','一瞬','瞬時']},
+ '間':{core:'あいだ・空間・時間の区切り。門のすきまから月が見える形に由来する会意字。',ja:'【漢音】カン（瞬間・時間）',ko:'간 gan（순간・瞬間）',tw:'jiān / ㄐㄧㄢ（瞬間 shùnjiān）',relatedWords:['瞬間','時間','空間']},
+ '理':{core:'玉のすじ目・ことわりを表す。玉を意味要素とする形声字。',ja:'【漢音】リ（理由・理論）',ko:'리 ri（이유・理由。語頭では두음법칙で이）',tw:'lǐ / ㄌㄧˇ（理由 lǐyóu）',relatedWords:['理由','理論','理性']},
+ '世':{core:'一代・世代・世の中を表す。字形の成り立ちには複数の説明がある。',ja:'【呉音】セ／【漢音】セイ（世間・世界）',ko:'세 se（세상・世上）',tw:'shì / ㄕˋ（世上 shìshàng）',relatedWords:['世上','世界','世間']},
+ '上':{core:'うえ・のぼる意。位置関係を示す指事字。',ja:'【呉音】ジョウ／【漢音】ショウ（上昇・上手・世上）',ko:'상 sang（상승・上昇、세상・世上）',tw:'shàng / ㄕㄤˋ（上升 shàngshēng・世上 shìshàng）',relatedWords:['上昇','上升','世上','上手','以上']},
+ '時':{core:'とき・時刻。日と寺を組み合わせた形声字。',ja:'【呉音】ジ（時節・時代）',ko:'시 si（시절・時節）',tw:'shí / ㄕˊ（時節 shíjié）',relatedWords:['時節','時代','時刻']},
+ '節':{core:'ふし・区切り・節度。竹を意味要素とする形声字。',ja:'【漢音】セツ（時節・季節）',ko:'절 jeol（시절・時節）',tw:'jié / ㄐㄧㄝˊ（時節 shíjié）',relatedWords:['時節','季節','節約']},
+ '幸':{core:'さいわい・めぐりあわせを表す。',ja:'【漢音】コウ（幸福・幸運）',ko:'행 haeng（행복・幸福）',tw:'xìng / ㄒㄧㄥˋ（幸福 xìngfú）',relatedWords:['幸福','幸運','幸甚']},
+ '福':{core:'さいわい・豊かな恵みを表す。示を意味要素とする形声字。',ja:'【漢音】フク（幸福・福祉）',ko:'복 bok（행복・幸福）',tw:'fú / ㄈㄨˊ（幸福 xìngfú）',relatedWords:['幸福','福祉','祝福']},
+ '永':{core:'ながい・長く続く意。水が長く流れる形に由来する説明がある。',ja:'【漢音】エイ（永遠・永続）',ko:'영 yeong（영원・永遠）',tw:'yǒng / ㄩㄥˇ（永遠 yǒngyuǎn）',relatedWords:['永遠','永続','永久']},
+ '遠':{core:'遠い・距離がある意。辵を意味要素とする形声字。',ja:'【漢音】エン（永遠・遠方）',ko:'원 won（영원・永遠）',tw:'yuǎn / ㄩㄢˇ（永遠 yǒngyuǎn）',relatedWords:['永遠','遠方','遠足']},
+ '恍':{core:'ぼんやりする・うっとりする意。心を意味要素とする形声字。',ja:'【漢音】コウ（恍惚）',ko:'황 hwang（황홀・恍惚）',tw:'huǎng / ㄏㄨㄤˇ（恍惚 huǎnghū）',relatedWords:['恍惚','恍然','恍若']},
+ '惚':{core:'うっとりする・心を奪われる意。心を意味要素とする形声字。',ja:'【漢音】コツ（恍惚）',ko:'홀 hol（황홀・恍惚）',tw:'hū / ㄏㄨ（恍惚 huǎnghū）',relatedWords:['恍惚','恍惚境']},
+ '境':{core:'さかい・範囲・状態を表す。土を意味要素とする形声字。',ja:'【呉音】キョウ（境界・境地）',ko:'경 gyeong（황홀경・恍惚境）',tw:'jìng / ㄐㄧㄥˋ（境界 jìngjiè）',relatedWords:['恍惚境','境界','境地']},
+ '昇':{core:'日が上ること・高くなること。字源の細部は未確認。',ja:'【呉音・漢音】ショウ（上昇・昇進）',ko:'승 seung（상승・上昇）',tw:'shēng / ㄕㄥ（上升 shàngshēng）',relatedWords:['上昇','昇進','上升']}
+};
+function buildCharacterCards(chars){return [...new Set([...chars])].map(character=>({character,...(CHARACTER_LIBRARY[character]||{core:'コアイメージは未確認。',ja:'字音分類は未確認。',ko:'漢字音は未確認。',tw:'台湾華語音は未確認。',relatedWords:[]})}))}
+function attachMapTerms(dataset,words){
+ const byCharacter=new Map((dataset.characterCards||[]).map(card=>[card.character,[]]));
+ for(const word of words){
+  const hanja=word.hanja||word.tw||'';
+  const jaTerm=word.mapJaTerm||word.tw||hanja;
+  const jaReading=word.mapJaReading||word.jaReading||word.ja||'';
+  const twTerm=word.tw||hanja;
+  const twReading=word.pinyin||'';
+  const koTerm={language:'ko',hangul:word.ko||'',hanja:word.mapKoHanja||canonicalHanja(hanja),reading:word.roman||''};
+  const examples=[{language:'ja',term:jaTerm,reading:jaReading},koTerm,{language:'tw',term:twTerm,reading:twReading}];
+  for(const character of new Set([...hanja]))if(byCharacter.has(character))byCharacter.get(character).push(...examples);
+ }
+ for(const card of dataset.characterCards||[]){const seen=new Set();card.mapTerms=(byCharacter.get(card.character)||[]).filter(node=>{const key=node.language==='ko'?`${node.hangul}|${node.hanja}`:`${node.term}|${node.reading}`;if(seen.has(key))return false;seen.add(key);return true})}
+}
+function canonicalHanja(text){return ({'外國':'外国','外部':'外部','外科':'外科','外郎':'外郎','傷處':'傷処','萬歲':'万歳','經路':'経路','周波數':'周波数','復歸':'復帰'})[text]||text}
+HANZI.characterCards=buildCharacterCards('外');
+attachMapTerms(HANZI,[
+ {hanja:'外科',ko:'외과',roman:'oegwa',jaReading:'げか',mapJaTerm:'外科',tw:'外科',pinyin:'wàikē'},
+ {hanja:'外部',ko:'외부',roman:'oebu',jaReading:'がいぶ',mapJaTerm:'外部',tw:'外部',pinyin:'wàibù'},
+ {hanja:'外国',ko:'외국',roman:'oeguk',jaReading:'がいこく',mapJaTerm:'外国',tw:'外國',pinyin:'wàiguó'},
+ {hanja:'外郎',ko:'외랑',roman:'oerang',jaReading:'ういろう',mapJaTerm:'外郎',tw:'外郎',pinyin:'wàiláng'}
+]);
+SINO_KOREAN.characterCards=buildCharacterCards('漸記憶欲慾心自由');
+attachMapTerms(SINO_KOREAN,[
+ {hanja:'漸漸',ko:'점점',roman:'jeomjeom',jaReading:'ぜんぜん',tw:'漸漸',pinyin:'jiànjiàn'},
+ {hanja:'記憶',ko:'기억',roman:'gieok',jaReading:'きおく',tw:'記憶',pinyin:'jìyì'},
+ {hanja:'欲心',ko:'욕심',roman:'yoksim',jaReading:'よくしん',tw:'欲心',pinyin:'yùxīn'},
+ {hanja:'自由',ko:'자유',roman:'jayu',jaReading:'じゆう',tw:'自由',pinyin:'zìyóu'}
+]);
+BIGBANG_LOSER.characterCards=buildCharacterCards('反復責任利己的至今疾走視線後悔彷徨');
+attachMapTerms(BIGBANG_LOSER,LOSER_WORDS.map(w=>({...w,jaReading:w.ja,mapJaTerm:w.ja==='今（いま）'?'今':w.hanja})));
+const LAST_DANCE_WORDS=[
+ {id:'rise',y:45,ko:'상승',hanja:'上昇',roman:'sangseung',ja:'上昇',jaReading:'じょうしょう',tw:'上升',pinyin:'shàngshēng',zhuyin:'ㄕㄤˋ ㄕㄥ',meaning:'位置・程度が高くなること。台湾華語では通常「上升」と表す。'},
+ {id:'memory',y:85,ko:'기억',hanja:'記憶',roman:'gieok',ja:'きおく',tw:'記憶',pinyin:'jìyì',zhuyin:'ㄐㄧˋ ㄧˋ',meaning:'覚えていること。三言語でよく対応する。'},
+ {id:'moment',y:160,ko:'순간',hanja:'瞬間',roman:'sungan',ja:'しゅんかん',tw:'瞬間',pinyin:'shùnjiān',zhuyin:'ㄕㄨㄣˋ ㄐㄧㄢ',meaning:'ごく短い時間・ひととき。'},
+ {id:'reason',y:235,ko:'이유',hanja:'理由',roman:'iyu',ja:'りゆう',tw:'理由',pinyin:'lǐyóu',zhuyin:'ㄌㄧˇ ㄧㄡˊ',meaning:'理由・わけ。韓国語の語頭 이 は漢字音 리 に頭音法則が働いた形。'},
+ {id:'world',y:310,ko:'세상',hanja:'世上',roman:'sesang',ja:'世の中／世上（せじょう）',tw:'世上',pinyin:'shìshàng',zhuyin:'ㄕˋ ㄕㄤˋ',meaning:'世の中。日本語では「世の中」が日常的。'},
+ {id:'season',y:385,ko:'시절',hanja:'時節',roman:'sijeol',ja:'じせつ',tw:'時節',pinyin:'shíjié',zhuyin:'ㄕˊ ㄐㄧㄝˊ',meaning:'時期・季節。語ごとに用法や頻度は異なる。'},
+ {id:'happiness',y:460,ko:'행복',hanja:'幸福',roman:'haengbok',ja:'こうふく',tw:'幸福',pinyin:'xìngfú',zhuyin:'ㄒㄧㄥˋ ㄈㄨˊ',meaning:'幸福・幸せ。'},
+ {id:'eternity',y:535,ko:'영원',hanja:'永遠',roman:'yeongwon',ja:'えいえん',tw:'永遠',pinyin:'yǒngyuǎn',zhuyin:'ㄩㄥˇ ㄩㄢˇ',meaning:'いつまでも続くこと・永遠。'},
+ {id:'ecstasy',y:610,ko:'황홀경',hanja:'恍惚境',roman:'hwangholgyeong',ja:'恍惚（こうこつ）',tw:'恍惚',pinyin:'huǎnghū',zhuyin:'ㄏㄨㄤˇ ㄏㄨ',meaning:'心を奪われ、うっとりする状態。韓国語の 황홀경 は境を加えた語形。'}
+];
+const BIGBANG_LAST_DANCE={
+ id:'bigbang-last-dance-sino-words',group:'kanji',name:'BIGBANG「LAST DANCE」：漢字語9語',title:'BIGBANG「LAST DANCE」から拾った漢字語',subtitle:'歌詞本文は載せず、漢字語の表記・字音・意味だけを比較。矢印は語形比較で、直接の借用経路を示しません。',
+ stages:['韓国語・漢字','中古音比較','韓国漢字音','日本語','台湾華語'],
+ branches:[['all','すべての語'],...LAST_DANCE_WORDS.map(w=>[w.id,`${w.ko}・${w.hanja}`])],
+ sources:['raw/articles/BIGBANG – LAST DANCE Lyrics ｜ Genius Lyrics (2026_12_29 12：58：05).html','raw/articles/BIGBANG – LAST DANCE Lyrics ｜ Genius Lyrics (2026_12_29 12：58：05).txt','raw/notes/brainstorm_20261229_190552_950.md'],
+ relatedTrees:[{id:'sino-korean-lyrics',label:'韓国語の漢字語：점점・기억・욕심・자유',reason:'기억（記憶）が共通語として現れ、韓国漢字音と日本語・台湾華語の対応を比較できる。'},{id:'bigbang-loser-sino-words',label:'BIGBANG「LOSER」の漢字語比較',reason:'同じBIGBANGの歌詞から韓国語漢字語を抽出した比較コーパス。'}],
+ notes:'歌詞本文は収録せず、ユーザー提供HTMLから抽出した漢字語8語に、漢字ブレストメモ由来の「上昇」を追加。中古中国語の語ごとの再構音は未確認。恍惚境の日本語・台湾華語は字面どおりの一般語ではなく、対応する「恍惚」を示した。',
+ references:[['Genius: BIGBANG – LAST DANCE Lyrics','https://genius.com/Bigbang-last-dance-lyrics'],['台湾教育部「記憶」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=88700&la=0&powerMode=0'],['韓国国立国語院「영원」','https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=68423'],['韓国国立国語院「황홀」','https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=87889'],['日本文化庁「常用漢字表」','https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kanji_kako/42/pdf/kaitei_kanjihyoshian.pdf'],['台湾教育部「上升」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=132130&la=1&powerMode=0']],
+ nodes:LAST_DANCE_WORDS.flatMap(w=>[
+  {id:`${w.id}-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y:w.y,branch:w.id,description:`韓国語 ${w.ko}。対応する漢字表記は ${w.hanja}。`,rules:[`${w.hanja} の語ごとの中古中国語再構音は未確認。`],cognates:[w.meaning]},
+  {id:`${w.id}-mc`,label:`${w.hanja}\n中古音は未確認`,stage:1,y:w.y,branch:w.id,description:`${w.hanja} を比較基準として表示。直接借用年代はこの資料から確定できない。`,rules:['比較ノード。歴史的な直接継承を断定しない。'],cognates:[w.meaning]},
+  {id:`${w.id}-ko`,label:`韓国語【韓国漢字音】\n${w.ko} ${w.roman}`,stage:2,y:w.y,branch:w.id,description:`韓国漢字音で ${w.ko} と読む。`,rules:[`【韓国漢字音】${w.roman}。個別の中古中国語との音対応は未確認。`],cognates:[w.hanja]},
+  {id:`${w.id}-ja`,label:`日本語【漢音など】\n${w.hanja} ${w.ja}`,stage:3,y:w.y,branch:w.id,description:`日本語の対応表記・表現は「${w.ja}」。`,rules:['代表的な日本語表現を比較。個々の字音層を確認できないものは未確定。'],cognates:[w.hanja]},
+  {id:`${w.id}-tw`,label:`台湾華語【現代標準音】\n${w.pinyin} / ${w.zhuyin}`,stage:4,y:w.y,branch:w.id,description:`台湾華語 ${w.tw}。ピンイン ${w.pinyin}、注音 ${w.zhuyin}。`,rules:[`【台湾華語音（現代標準音）】${w.pinyin} / ${w.zhuyin}。`],cognates:[w.meaning]}
+ ]),
+ edges:LAST_DANCE_WORDS.flatMap(w=>[
+  {from:`${w.id}-root`,to:`${w.id}-mc`,label:'漢字表記の比較',branch:w.id},
+  {from:`${w.id}-mc`,to:`${w.id}-ko`,label:'韓国漢字音',branch:w.id},
+  {from:`${w.id}-mc`,to:`${w.id}-ja`,label:'日本語の字音・表現',branch:w.id},
+  {from:`${w.id}-mc`,to:`${w.id}-tw`,label:'台湾華語音',branch:w.id}
+ ])
+};
+SINO_KOREAN.relatedTrees.push({id:BIGBANG_LAST_DANCE.id,label:BIGBANG_LAST_DANCE.name,reason:'기억（記憶）が共通語として現れ、韓国漢字音と日本語・台湾華語の対応を比較できる。'});
+BIGBANG_LOSER.relatedTrees.push({id:BIGBANG_LAST_DANCE.id,label:BIGBANG_LAST_DANCE.name,reason:'同じBIGBANGの歌詞から韓国語漢字語を抽出した比較コーパス。'});
+BIGBANG_LAST_DANCE.characterCards=buildCharacterCards('記憶瞬間理由世上時節幸福永遠恍惚境上昇');
+attachMapTerms(BIGBANG_LAST_DANCE,LAST_DANCE_WORDS.map(w=>({...w,jaReading:w.jaReading||w.ja,mapJaTerm:w.hanja})));
+const upperCharacterCard=BIGBANG_LAST_DANCE.characterCards.find(card=>card.character==='上');
+upperCharacterCard.mapTerms.push(
+ {language:'ja',term:'以上',reading:'いじょう'},
+ {language:'ko',hangul:'이상',hanja:'以上',reading:'isang'},
+ {language:'tw',term:'以上',reading:'yǐshàng'}
+);
+DATASETS.push(BIGBANG_LAST_DANCE);
+const STUDIO54_WORDS=[
+ {id:'complete',y:70,ko:'완전',hanja:'完全',roman:'wanjeon',ja:'完＝【漢音】カン・全＝【呉音】ゼン（かんぜん）',tw:'完全',pinyin:'wánquán',zhuyin:'ㄨㄢˊ ㄑㄩㄢˊ',meaning:'欠けるところがなく、全体にわたること。'},
+ {id:'wound',y:110,ko:'상처',hanja:'傷處',roman:'sangcheo',ja:'傷・傷口（きず・きずぐち）',tw:'傷處',pinyin:'shāngchù',zhuyin:'ㄕㄤ ㄔㄨˋ',meaning:'傷ついた箇所。日本語では「傷」「傷口」が自然。'},
+ {id:'ointment',y:150,ko:'연고',hanja:'軟膏',roman:'yeongo',ja:'軟＝【慣用音】ナン・膏＝【呉音・漢音】コウ（なんこう）',tw:'軟膏',pinyin:'ruǎngāo',zhuyin:'ㄖㄨㄢˇ ㄍㄠ',meaning:'皮膚などに塗る半固形の薬剤。'},
+ {id:'karma',y:190,ko:'업보',hanja:'業報',roman:'eopbo',ja:'ごうほう（呉音系）',tw:'業報',pinyin:'yèbào',zhuyin:'ㄧㄝˋ ㄅㄠˋ',meaning:'仏教語。行為の結果として受ける報い。'},
+ {id:'long_live',y:230,ko:'만세',hanja:'萬歲',roman:'manse',ja:'万歳（ばんざい：万＝【漢音】バン・歳＝【呉音】サイ）',tw:'萬歲',pinyin:'wànsuì',zhuyin:'ㄨㄢˋ ㄙㄨㄟˋ',meaning:'祝賀や歓呼のことば。'},
+ {id:'twenties',y:270,ko:'이십대',hanja:'二十代',roman:'isipdae',ja:'20代（にじゅうだい：二・十・代はいずれも呉音系）',tw:'二十多歲',pinyin:'èrshí duō suì',zhuyin:'ㄦˋ ㄕˊ ㄉㄨㄛ ㄙㄨㄟˋ',meaning:'二十歳から二十九歳までの年代。台湾華語では二十多歲が自然。'},
+ {id:'liberation',y:310,ko:'해방',hanja:'解放',roman:'haebang',ja:'【漢音】カイホウ',tw:'解放',pinyin:'jiěfàng',zhuyin:'ㄐㄧㄝˇ ㄈㄤˋ',meaning:'束縛を取り除くこと。'},
+ {id:'proclamation',y:350,ko:'선포',hanja:'宣布',roman:'seonpo',ja:'【漢音】センプ',tw:'宣布',pinyin:'xuānbù',zhuyin:'ㄒㄩㄢ ㄅㄨˋ',meaning:'公に告げ知らせること。'},
+ {id:'frequency',y:390,ko:'주파수',hanja:'周波數',roman:'juhwasu',ja:'周・波・数の【漢音】（しゅうはすう）',tw:'周波數',pinyin:'zhōubōshù',zhuyin:'ㄓㄡ ㄅㄛ ㄕㄨˋ',meaning:'周期的な振動が単位時間内に繰り返される回数。'},
+ {id:'warning',y:430,ko:'경고',hanja:'警告',roman:'gyeonggo',ja:'【漢音】ケイコク',tw:'警告',pinyin:'jǐnggào',zhuyin:'ㄐㄧㄥˇ ㄍㄠˋ',meaning:'危険などを前もって知らせ、注意を促すこと。'},
+ {id:'higher_dimension',y:470,ko:'고차원',hanja:'高次元',roman:'gochawon',ja:'高＝【漢音】コウ・次＝【呉音】ジ・元＝【漢音】ゲン（こうじげん）',tw:'高維度',pinyin:'gāo wéidù',zhuyin:'ㄍㄠ ㄨㄟˊ ㄉㄨˋ',meaning:'高い次元。台湾華語では高維度が一般的。'},
+ {id:'route',y:510,ko:'경로',hanja:'經路',roman:'gyeongno',ja:'経路（経・路ともに【漢音】ケイ・ロ）',tw:'路徑',pinyin:'lùjìng',zhuyin:'ㄌㄨˋ ㄐㄧㄥˋ',meaning:'通る道筋。台湾華語では路徑が一般的。'},
+ {id:'necessary',y:550,ko:'필요',hanja:'必要',roman:'pilyo',ja:'【漢音】ヒツヨウ',tw:'必要',pinyin:'bìyào',zhuyin:'ㄅㄧˋ ㄧㄠˋ',meaning:'なくてはならないこと。'},
+ {id:'freedom',y:590,ko:'자유',hanja:'自由',roman:'jayu',ja:'【呉音】ジユウ',tw:'自由',pinyin:'zìyóu',zhuyin:'ㄗˋ ㄧㄡˊ',meaning:'外から拘束されず、自分の意志で行えること。'},
+ {id:'farewell',y:630,ko:'이별',hanja:'離別',roman:'ibyeol',ja:'【漢音】りべつ・和語「別れ」',tw:'離別',pinyin:'líbié',zhuyin:'ㄌㄧˊ ㄅㄧㄝˊ',meaning:'別れること。日本語の日常語では「別れ」がよく使われる。'}
+];
+const BIGBANG_STUDIO54={
+ id:'bigbang-studio54-sino-words',group:'kanji',name:'T.O.P「Studio54」：漢字語15語',title:'T.O.P「완전미쳤어! (Studio54)」から拾った漢字語',subtitle:'歌詞本文は載せず、漢字語15語の表記・字音・意味を比較。語形の共通性は直接借用経路を示しません。',
+ stages:['漢字語の表記','比較の基準','韓国漢字音','日本語','台湾華語'],
+ branches:[['all','すべての語'],...STUDIO54_WORDS.map(w=>[w.id,`${w.ko}・${w.hanja}`])],
+ sources:['raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).html','raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).txt'],
+ relatedTrees:[{id:'sino-korean-lyrics',label:'韓国語の漢字語：점점・기억・욕심・자유',reason:'자유（自由）が共通語として含まれ、日韓台の漢字語を同じ形式で比較できる。'},{id:'bigbang-last-dance-sino-words',label:'BIGBANG「LAST DANCE」の漢字語比較',reason:'BIGBANG関連アーティストT.O.Pのソロ曲と比較する歌詞コーパス上の関連。語源上の共通変化を示すものではない。'},{id:'bigbang-loser-sino-words',label:'BIGBANG「LOSER」の漢字語比較',reason:'BIGBANG関連アーティストT.O.Pのソロ曲と比較する歌詞コーパス上のつながり。'}],
+ notes:'歌詞本文は収録せず、確認できた漢字語15語のみを比較。日本語・台湾華語で同じ漢字列が一般的でない語は、自然な対応語を記載。個別の中古中国語再構音・借用年代は未確認。',
+ references:[['Genius: T.O.P – Studio54','https://genius.com/Top-studio54-lyrics'],['台湾教育部「完全」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=161566&la=0&powerMode=0'],['台湾教育部「軟膏」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=136893&la=0&powerMode=0'],['台湾教育部「解放」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=90597&q=1&word=%E6%94%BE'],['台湾教育部「自由」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=133539&ver=4'],['台湾教育部「離別」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=61615&q=1&word=22']],
+ nodes:STUDIO54_WORDS.flatMap(w=>[
+  {id:`${w.id}-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y:w.y,branch:w.id,description:`韓国語 ${w.ko}。対応する漢字表記は ${w.hanja}。`,rules:['歌詞本文ではなく語彙単位を比較。個別の借用年代は未確認。'],cognates:[w.meaning]},
+  {id:`${w.id}-hanja`,label:`${w.hanja}\n漢字語比較`,stage:1,y:w.y,branch:w.id,description:`${w.hanja} の字形・語義を比較基準として置く。`,rules:['共有漢字は比較上の基準で、直接借用経路を断定しない。'],cognates:[w.meaning]},
+  {id:`${w.id}-ko`,label:`韓国語【韓国漢字音】\n${w.ko} ${w.roman}`,stage:2,y:w.y,branch:w.id,description:`韓国漢字音 ${w.ko}。`,rules:[`【韓国漢字音】${w.roman}。個別の中古中国語との音対応は未確認。`],cognates:[w.hanja]},
+  {id:`${w.id}-ja`,label:`日本語【字音・対応語】\n${w.ja}`,stage:3,y:w.y,branch:w.id,description:`日本語の読み・自然な対応表現: ${w.ja}。`,rules:['字音の分類を確認できない語は、読みの分類を断定しない。'],cognates:[w.hanja]},
+  {id:`${w.id}-tw`,label:`台湾華語【現代標準音】\n${w.pinyin} / ${w.zhuyin}`,stage:4,y:w.y,branch:w.id,description:`台湾華語の対応表現 ${w.tw}。`,rules:[`【台湾華語音（現代標準音）】${w.pinyin} / ${w.zhuyin}。`],cognates:[w.meaning]}
+ ]),
+ edges:STUDIO54_WORDS.flatMap(w=>[
+  {from:`${w.id}-root`,to:`${w.id}-hanja`,label:'漢字表記の比較',branch:w.id},
+  {from:`${w.id}-hanja`,to:`${w.id}-ko`,label:'韓国漢字音',branch:w.id},
+  {from:`${w.id}-hanja`,to:`${w.id}-ja`,label:'日本語の字音・対応語',branch:w.id},
+  {from:`${w.id}-hanja`,to:`${w.id}-tw`,label:'台湾華語音・語彙',branch:w.id}
+ ])
+};
+const studioChars=[...new Set(STUDIO54_WORDS.flatMap(w=>[...w.hanja]))];
+BIGBANG_STUDIO54.characterCards=studioChars.map(character=>{const related=STUDIO54_WORDS.filter(w=>w.hanja.includes(character));return{character,core:'この資料で確認できる語例から整理。単字の字源・独立したコアイメージは未確認。',ja:`語例: ${related.map(w=>`${w.ja}（${w.hanja}）`).join('・')}`,ko:`語例: ${related.map(w=>`${w.ko} (${w.hanja})`).join('・')}`,tw:`語例: ${related.map(w=>`${w.tw}（${w.pinyin} / ${w.zhuyin}）`).join('・')}`,relatedWords:related.map(w=>`${w.ko} (${w.hanja})`)}});
+attachMapTerms(BIGBANG_STUDIO54,STUDIO54_WORDS.map(w=>({...w,jaReading:w.id==='complete'?'かんぜん':w.id==='wound'?'きず':w.id==='ointment'?'なんこう':w.id==='karma'?'ごうほう':w.id==='long_live'?'ばんざい':w.id==='twenties'?'にじゅうだい':w.id==='liberation'?'かいほう':w.id==='proclamation'?'せんぷ':w.id==='frequency'?'しゅうはすう':w.id==='warning'?'けいこく':w.id==='higher_dimension'?'こうじげん':w.id==='route'?'けいろ':w.id==='necessary'?'ひつよう':w.id==='freedom'?'じゆう':'りべつ',mapJaTerm:w.id==='twenties'?'二十代':w.id==='higher_dimension'?'高次元':w.id==='route'?'経路':w.id==='frequency'?'周波数':w.id==='long_live'?'万歳':w.hanja})));
+SINO_KOREAN.relatedTrees.push({id:BIGBANG_STUDIO54.id,label:BIGBANG_STUDIO54.name,reason:'자유（自由）が共通語として含まれ、日韓台の漢字語を同じ形式で比較できる。'});
+BIGBANG_LAST_DANCE.relatedTrees.push({id:BIGBANG_STUDIO54.id,label:BIGBANG_STUDIO54.name,reason:'BIGBANGのグループ楽曲とT.O.Pのソロ曲を横断して語彙を見比べるコーパス上の関連。'});
+BIGBANG_LOSER.relatedTrees.push({id:BIGBANG_STUDIO54.id,label:BIGBANG_STUDIO54.name,reason:'同じBIGBANGの歌詞資料から語彙を抽出したコーパス上の関連。'});
+DATASETS.push(BIGBANG_STUDIO54);
+return {PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54,DATASETS,CHARACTER_LIBRARY};
+})();
