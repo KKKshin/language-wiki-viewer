@@ -263,13 +263,13 @@ const STUDIO54_WORDS=[
  {id:'farewell',y:630,ko:'이별',hanja:'離別',roman:'ibyeol',ja:'【漢音】りべつ・和語「別れ」',tw:'離別',pinyin:'líbié',zhuyin:'ㄌㄧˊ ㄅㄧㄝˊ',meaning:'別れること。日本語の日常語では「別れ」がよく使われる。'}
 ];
 const BIGBANG_STUDIO54={
- id:'bigbang-studio54-sino-words',group:'kanji',name:'T.O.P「Studio54」：漢字語15語',title:'T.O.P「완전미쳤어! (Studio54)」から拾った漢字語',subtitle:'歌詞本文は載せず、漢字語15語の表記・字音・意味を比較。語形の共通性は直接借用経路を示しません。',
+ id:'bigbang-studio54-sino-words',group:'kanji',name:'T.O.P「Studio54」：漢字語とブレスト語',title:'T.O.P「완전미쳤어! (Studio54)」から拾った漢字語',subtitle:'歌詞本文は載せず、漢字語とブレストメモの語彙を比較。語形の共通性は直接借用経路を示しません。',
  stages:['漢字語の表記','比較の基準','韓国漢字音','日本語','台湾華語'],
- branches:[['all','すべての語'],...STUDIO54_WORDS.map(w=>[w.id,`${w.ko}・${w.hanja}`])],
- sources:['raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).html','raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).txt'],
+ branches:[['all','すべての語'],...STUDIO54_WORDS.map(w=>[w.id,`${w.ko}・${w.hanja}`]),['perfect','완벽・完璧'],['solution','해결・解決'],['understanding','요해・了解']],
+ sources:['raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).html','raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).txt','raw/notes/brainstorm_20261230_145207_229.md','raw/notes/brainstorm_20261230_145330_341.md','raw/notes/brainstorm_20261230_145343_111.md'],
  relatedTrees:[{id:'sino-korean-lyrics',label:'韓国語の漢字語：점점・기억・욕심・자유',reason:'자유（自由）が共通語として含まれ、日韓台の漢字語を同じ形式で比較できる。'},{id:'bigbang-last-dance-sino-words',label:'BIGBANG「LAST DANCE」の漢字語比較',reason:'BIGBANG関連アーティストT.O.Pのソロ曲と比較する歌詞コーパス上の関連。語源上の共通変化を示すものではない。'},{id:'bigbang-loser-sino-words',label:'BIGBANG「LOSER」の漢字語比較',reason:'BIGBANG関連アーティストT.O.Pのソロ曲と比較する歌詞コーパス上のつながり。'}],
- notes:'歌詞本文は収録せず、確認できた漢字語15語のみを比較。日本語・台湾華語で同じ漢字列が一般的でない語は、自然な対応語を記載。個別の中古中国語再構音・借用年代は未確認。',
- references:[['Genius: T.O.P – Studio54','https://genius.com/Top-studio54-lyrics'],['台湾教育部「完全」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=161566&la=0&powerMode=0'],['台湾教育部「軟膏」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=136893&la=0&powerMode=0'],['台湾教育部「解放」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=90597&q=1&word=%E6%94%BE'],['台湾教育部「自由」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=133539&ver=4'],['台湾教育部「離別」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=61615&q=1&word=22']],
+ notes:'歌詞本文は収録せず、確認できた漢字語15語と raw/notes の追加語を比較。完璧・解決は三言語で対応語が確認できる。了解は日本語・台湾華語で同形語が一般的だが、韓国語 요해（了解）は用例が限られる。個別の中古中国語再構音・借用年代は未確認。',
+ references:[['Genius: T.O.P – Studio54','https://genius.com/Top-studio54-lyrics'],['台湾教育部「完全」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=161566&la=0&powerMode=0'],['台湾教育部「了解」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=63145&la=0&powerMode=0'],['韓国語「요해（了解）」','https://ko.wiktionary.org/wiki/%EC%9A%94%ED%95%B4'],['台湾教育部「軟膏」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=136893&la=0&powerMode=0'],['台湾教育部「解放」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=90597&q=1&word=%E6%94%BE'],['台湾教育部「自由」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=133539&ver=4'],['台湾教育部「離別」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=61615&q=1&word=22']],
  nodes:STUDIO54_WORDS.flatMap(w=>[
   {id:`${w.id}-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y:w.y,branch:w.id,description:`韓国語 ${w.ko}。対応する漢字表記は ${w.hanja}。`,rules:['歌詞本文ではなく語彙単位を比較。個別の借用年代は未確認。'],cognates:[w.meaning]},
   {id:`${w.id}-hanja`,label:`${w.hanja}\n漢字語比較`,stage:1,y:w.y,branch:w.id,description:`${w.hanja} の字形・語義を比較基準として置く。`,rules:['共有漢字は比較上の基準で、直接借用経路を断定しない。'],cognates:[w.meaning]},
@@ -287,6 +287,37 @@ const BIGBANG_STUDIO54={
 const studioChars=[...new Set(STUDIO54_WORDS.flatMap(w=>[...w.hanja]))];
 BIGBANG_STUDIO54.characterCards=studioChars.map(character=>{const related=STUDIO54_WORDS.filter(w=>w.hanja.includes(character));return{character,core:'この資料で確認できる語例から整理。単字の字源・独立したコアイメージは未確認。',ja:`語例: ${related.map(w=>`${w.ja}（${w.hanja}）`).join('・')}`,ko:`語例: ${related.map(w=>`${w.ko} (${w.hanja})`).join('・')}`,tw:`語例: ${related.map(w=>`${w.tw}（${w.pinyin} / ${w.zhuyin}）`).join('・')}`,relatedWords:related.map(w=>`${w.ko} (${w.hanja})`)}});
 attachMapTerms(BIGBANG_STUDIO54,STUDIO54_WORDS.map(w=>({...w,jaReading:w.id==='complete'?'かんぜん':w.id==='wound'?'きず':w.id==='ointment'?'なんこう':w.id==='karma'?'ごうほう':w.id==='long_live'?'ばんざい':w.id==='twenties'?'にじゅうだい':w.id==='liberation'?'かいほう':w.id==='proclamation'?'せんぷ':w.id==='frequency'?'しゅうはすう':w.id==='warning'?'けいこく':w.id==='higher_dimension'?'こうじげん':w.id==='route'?'けいろ':w.id==='necessary'?'ひつよう':w.id==='freedom'?'じゆう':'りべつ',mapJaTerm:w.id==='twenties'?'二十代':w.id==='higher_dimension'?'高次元':w.id==='route'?'経路':w.id==='frequency'?'周波数':w.id==='long_live'?'万歳':w.hanja})));
+const brainstormWords=[
+ {id:'perfect',y:685,ko:'완벽',hanja:'完璧',roman:'wanbyeok',ja:'完璧（かんぺき）',tw:'完美',pinyin:'wánměi',zhuyin:'ㄨㄢˊ ㄇㄟˇ',meaning:'欠点がなく完全なこと。台湾華語の一般的な対応語は完美。'},
+ {id:'solution',y:725,ko:'해결',hanja:'解決',roman:'haegyeol',ja:'解決（かいけつ）',tw:'解決',pinyin:'jiějué',zhuyin:'ㄐㄧㄝˇ ㄐㄩㄝˊ',meaning:'問題を解いて片づけること。'},
+ {id:'understanding',y:765,ko:'요해',hanja:'了解',roman:'yohae',ja:'了解（りょうかい）',tw:'了解',pinyin:'liǎojiě',zhuyin:'ㄌㄧㄠˇ ㄐㄧㄝˇ',meaning:'事情を理解すること。韓国語 요해（了解）は用例が限られ、一般的には 이해（理解）がよく使われる。'}
+];
+BIGBANG_STUDIO54.branches.push(...brainstormWords.map(w=>[w.id,`${w.ko}・${w.hanja}`]));
+BIGBANG_STUDIO54.nodes.push(...brainstormWords.flatMap(w=>[
+ {id:`${w.id}-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y:w.y,branch:w.id,description:`ブレストメモ由来の語。${w.meaning}`,rules:['語彙対応の比較。直接借用経路や個別の中古中国語再構音は未確認。'],cognates:[w.meaning]},
+ {id:`${w.id}-hanja`,label:`${w.hanja}\n漢字語比較`,stage:1,y:w.y,branch:w.id,description:`${w.hanja} を比較の基準にする。`,rules:['字形共有は比較上の基準で、直接借用を断定しない。'],cognates:[w.meaning]},
+ {id:`${w.id}-ko`,label:`韓国語【韓国漢字音】\n${w.ko} ${w.roman}`,stage:2,y:w.y,branch:w.id,description:`韓国語 ${w.ko} (${w.hanja})。`,rules:[`【韓国漢字音】${w.roman}。`],cognates:[w.hanja]},
+ {id:`${w.id}-ja`,label:`日本語【漢字音】\n${w.ja}`,stage:3,y:w.y,branch:w.id,description:`日本語の表記・読み: ${w.ja}。`,rules:['語全体の読み。各字の音分類を一律に断定しない。'],cognates:[w.hanja]},
+ {id:`${w.id}-tw`,label:`台湾華語【現代標準音】\n${w.pinyin} / ${w.zhuyin}`,stage:4,y:w.y,branch:w.id,description:`台湾華語 ${w.tw}。`,rules:[`【台湾華語音（現代標準音）】${w.pinyin} / ${w.zhuyin}。`],cognates:[w.meaning]}
+]));
+BIGBANG_STUDIO54.edges.push(...brainstormWords.flatMap(w=>[
+ {from:`${w.id}-root`,to:`${w.id}-hanja`,label:'漢字表記の比較',branch:w.id},
+ {from:`${w.id}-hanja`,to:`${w.id}-ko`,label:'韓国漢字音',branch:w.id},
+ {from:`${w.id}-hanja`,to:`${w.id}-ja`,label:'日本語の字音・語彙',branch:w.id},
+ {from:`${w.id}-hanja`,to:`${w.id}-tw`,label:'台湾華語音・語彙',branch:w.id}
+]));
+const extraChars=[...new Set(brainstormWords.flatMap(w=>[...w.hanja]))];
+for(const character of extraChars)if(!BIGBANG_STUDIO54.characterCards.some(card=>card.character===character))BIGBANG_STUDIO54.characterCards.push({character,core:'字源・単字のコアイメージは未確認。',ja:'字音分類と熟語例は語別に確認。',ko:'韓国漢字音は語例を参照。',tw:'台湾華語音は語例を参照。',relatedWords:[]});
+const brainstormCharacterInfo={
+ '完':{core:'欠けるところがない・仕上がる意。字源の細部は未確認。',ja:'【漢音】カン（完全・完了）',ko:'완 wan（완전・完全）',tw:'wán / ㄨㄢˊ（完全 wánquán）'},
+ '璧':{core:'平たく円い玉器を表す。字源の細部は未確認。',ja:'【漢音】ヘキ（完璧）',ko:'벽 byeok（완벽・完璧）',tw:'bì / ㄅㄧˋ（完璧 wánbì）'},
+ '解':{core:'分ける・ほどく・理解する意。字源分類の詳細は未確認。',ja:'【漢音】カイ（解決・了解）',ko:'해 hae（해결・解決）',tw:'jiě / ㄐㄧㄝˇ（解決 jiějué・了解 liǎojiě）'},
+ '決':{core:'決める・水が堤を切って流れる意を含む。字源の細部は未確認。',ja:'【漢音】ケツ（解決・決定）',ko:'결 gyeol（해결・解決）',tw:'jué / ㄐㄩㄝˊ（解決 jiějué）'},
+ '了':{core:'終わる・明らかになる意。字源分類の詳細は未確認。',ja:'【漢音】リョウ（了解・了承）',ko:'료 ryo（요해・了解。語頭では두음법칙で요）',tw:'liǎo / ㄌㄧㄠˇ（了解 liǎojiě）'}
+};
+for(const card of BIGBANG_STUDIO54.characterCards)if(brainstormCharacterInfo[card.character])Object.assign(card,brainstormCharacterInfo[card.character]);
+BIGBANG_STUDIO54.characterCards.forEach(card=>{const related=brainstormWords.filter(w=>w.hanja.includes(card.character));if(related.length){card.relatedWords=[...new Set([...(card.relatedWords||[]),...related.map(w=>`${w.ko} (${w.hanja})`)])];card.ja+=` / ${related.map(w=>w.ja).join('・')}`;card.ko+=` / ${related.map(w=>`${w.ko} (${w.hanja})`).join('・')}`;card.tw+=` / ${related.map(w=>`${w.tw} ${w.pinyin} / ${w.zhuyin}`).join('・')}`;}});
+for(const w of brainstormWords){for(const character of [...new Set([...w.hanja])]){const card=BIGBANG_STUDIO54.characterCards.find(c=>c.character===character);if(!card)continue;const terms=[{language:'ja',term:w.id==='perfect'?'完璧':w.id==='solution'?'解決':'了解',reading:w.id==='perfect'?'かんぺき':w.id==='solution'?'かいけつ':'りょうかい'},{language:'ko',hangul:w.ko,hanja:w.hanja,reading:w.roman},{language:'tw',term:w.tw,reading:w.pinyin}];for(const term of terms){const key=term.language==='ko'?`${term.hangul}|${term.hanja}`:`${term.term}|${term.reading}`;if(!(card.mapTerms||[]).some(t=>(t.language==='ko'?`${t.hangul}|${t.hanja}`:`${t.term}|${t.reading}`)===key))(card.mapTerms|| (card.mapTerms=[])).push(term)}}}
 SINO_KOREAN.relatedTrees.push({id:BIGBANG_STUDIO54.id,label:BIGBANG_STUDIO54.name,reason:'자유（自由）が共通語として含まれ、日韓台の漢字語を同じ形式で比較できる。'});
 BIGBANG_LAST_DANCE.relatedTrees.push({id:BIGBANG_STUDIO54.id,label:BIGBANG_STUDIO54.name,reason:'BIGBANGのグループ楽曲とT.O.Pのソロ曲を横断して語彙を見比べるコーパス上の関連。'});
 BIGBANG_LOSER.relatedTrees.push({id:BIGBANG_STUDIO54.id,label:BIGBANG_STUDIO54.name,reason:'同じBIGBANGの歌詞資料から語彙を抽出したコーパス上の関連。'});
