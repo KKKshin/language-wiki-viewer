@@ -357,7 +357,16 @@ for(const ds of [BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54])ds.relatedTr
 BIGBANG_FXXKIT.relatedTrees.push({id:BIGBANG_LOSER.id,label:BIGBANG_LOSER.name,reason:'同じBIGBANGの歌詞資料から抽出した語彙コーパス。'},{id:BIGBANG_LAST_DANCE.id,label:BIGBANG_LAST_DANCE.name,reason:'同じBIGBANGの歌詞資料から抽出した語彙コーパス。'},{id:BIGBANG_STUDIO54.id,label:BIGBANG_STUDIO54.name,reason:'BIGBANG関連の歌詞資料を横断して語彙を見比べるコーパス上の関連。'});
 DATASETS.push(BIGBANG_FXXKIT);
 DATASETS.push(BIGBANG_STUDIO54);
-const practice=(id,word,hanja,meaning,noun,particleGroup,particle,predicate,explanation,base,polite,past,adnominal,quizPrompt,quizAnswer,scenario)=>({id,word,hanja,meaning,pattern:{noun,particleGroup,particle,predicate},explanation,forms:{base,polite,past,adnominal},quiz:{prompt:quizPrompt,answer:quizAnswer},scenario});
+const PRACTICE_IMAGE_KEYWORDS={
+ 'desire-fill':'ambition,feast','memory-recall':'memory,photograph','memory-forget':'nostalgia,portrait','freedom-enjoy':'freedom,road',
+ 'responsibility-take':'teamwork,leadership','repeat-direct':'practice,notebook','regret-remain':'reflection,sunset',
+ 'happiness-feel':'happy,sunset','moment-pass':'moment,clock','reason-ask':'conversation,coffee',
+ 'freedom-get':'freedom,road','problem-solve':'teamwork,meeting','perfection-seek':'luxury,feast',
+ 'start-direct':'sunrise,journey','request-do':'friends,cafe','mood-good':'cafe,coffee',
+ 'adolescence-go-through':'teenagers,school','worry-many':'thoughtful,window','ride-car':'roadtrip,car',
+ 'ask-woman':'conversation,friends','degree-reach':'mountain,achievement','handle-process':'office,workflow','person-count':'friends,meeting'
+};
+const practice=(id,word,hanja,meaning,noun,particleGroup,particle,predicate,explanation,base,polite,past,adnominal,quizPrompt,quizAnswer,scenario)=>({id,word,hanja,meaning,pattern:{noun,particleGroup,particle,predicate},explanation,forms:{base,polite,past,adnominal},quiz:{prompt:quizPrompt,answer:quizAnswer},scenario,imageKeywords:PRACTICE_IMAGE_KEYWORDS[id]||'daily life,people'});
 const COLLLOCATION_SETS={
  'sino-korean-lyrics':[
   practice('desire-fill','욕심','欲心','欲・望み','욕심','을/를','을','채우다','욕심はパッチムで終わるので目的格助詞は 을。','욕심을 채우다','채워요','채웠어요','채우지 못할 욕심','오늘은 욕심을 ___ .','채워요','欲張りな気持ちや目標について、韓国語で一文を書きます。'),
