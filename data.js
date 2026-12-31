@@ -403,6 +403,43 @@ const COLLLOCATION_SETS={
  ]
 };
 for(const [datasetId,items] of Object.entries(COLLLOCATION_SETS)){const dataset=DATASETS.find(item=>item.id===datasetId);if(dataset)dataset.collocations=items.map(item=>({...item,id:`${datasetId}:${item.id}`,datasetId,datasetName:dataset.name}));}
-const COLLOCATIONS=DATASETS.flatMap(dataset=>dataset.collocations||[]);
+let COLLOCATIONS=DATASETS.flatMap(dataset=>dataset.collocations||[]);
+const brainstormSync=[
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20261231_091351_507.md',id:'overwhelming',hanja:'圧倒的',ko:'압도적',roman:'apdojeok',ja:'圧倒的',jr:'あっとうてき',tw:'壓倒性',py:'yādǎoxìng',zh:'ㄧㄚ ㄉㄠˇ ㄒㄧㄥˋ',meaning:'圧倒するほどの程度・性質。台湾華語では壓倒性が自然な対応語。'},
+{ds:SINO_KOREAN,path:'raw/notes/brainstorm_20261231_091413_114.md',id:'moral-heart',hanja:'道德心',ko:'도덕심',roman:'dodeoksim',ja:'道徳心',jr:'どうとくしん',tw:'道德心',py:'dàodéxīn',zh:'ㄉㄠˋ ㄉㄜˊ ㄒㄧㄣ',meaning:'道徳を重んじる心。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20261231_205658_251.md',id:'effort',hanja:'努力',ko:'노력',roman:'noryeok',ja:'努力',jr:'どりょく',tw:'努力',py:'nǔlì',zh:'ㄋㄨˇ ㄌㄧˋ',meaning:'目的のため力を尽くすこと。'},
+{ds:HANZI,path:'raw/notes/brainstorm_20261231_205749_598.md',id:'unexpected',hanja:'意外',ko:'의외',roman:'uioe',ja:'意外',jr:'いがい',tw:'意外',py:'yìwài',zh:'ㄧˋ ㄨㄞˋ',meaning:'予想と異なること。'},
+{ds:HANZI,path:'raw/notes/brainstorm_20261231_205803_461.md',id:'except',hanja:'以外',ko:'이외',roman:'ioe',ja:'以外',jr:'いがい',tw:'以外',py:'yǐwài',zh:'ㄧˇ ㄨㄞˋ',meaning:'ある範囲を除いた残り・それよりほか。'},
+{ds:BIGBANG_FXXKIT,path:'raw/notes/brainstorm_20261231_205910_010.md',id:'parking',hanja:'駐車場',ko:'주차장',roman:'juchajang',ja:'駐車場',jr:'ちゅうしゃじょう',tw:'停車場',py:'tíngchēchǎng',zh:'ㄊㄧㄥˊ ㄔㄜ ㄔㄤˇ',meaning:'自動車を止めておく場所。台湾華語で一般的な対応語は停車場。'},
+{ds:BIGBANG_LAST_DANCE,path:'raw/notes/brainstorm_20261231_210410_846.md',id:'commemoration',hanja:'記念',ko:'기념',roman:'ginyeom',ja:'記念',jr:'きねん',tw:'紀念',py:'jìniàn',zh:'ㄐㄧˋ ㄋㄧㄢˋ',meaning:'記憶にとどめること・記念すること。台湾では紀念が一般的。'},
+{ds:BIGBANG_STUDIO54,path:'raw/notes/brainstorm_20261231_210537_557.md',id:'eating-completely',hanja:'完食',ko:'완식',roman:'wansik',ja:'完食',jr:'かんしょく',tw:'完食',py:'wánshí',zh:'ㄨㄢˊ ㄕˊ',meaning:'出された食事を残さず食べること。韓国語 완식 は語彙として確認できるが日常では 다 먹다 も自然。'},
+{ds:BIGBANG_STUDIO54,path:'raw/notes/brainstorm_20261231_211457_551.md',id:'enterprise',hanja:'企業',ko:'기업',roman:'gieop',ja:'企業',jr:'きぎょう',tw:'企業',py:'qǐyè',zh:'ㄑㄧˇ ㄧㄝˋ',meaning:'営利活動を行う組織・事業体。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20261231_212005_518.md',id:'recovery',hanja:'回復',ko:'회복',roman:'hoebok',ja:'回復',jr:'かいふく',tw:'恢復',py:'huīfù',zh:'ㄏㄨㄟ ㄈㄨˋ',meaning:'元の状態に戻ること。台湾では恢復が標準的な表記。'},
+{ds:BIGBANG_LAST_DANCE,path:'raw/notes/brainstorm_20261231_212500_391.md',id:'cooking',hanja:'調理',ko:'조리',roman:'jori',ja:'調理',jr:'ちょうり',tw:'調理',py:'tiáolǐ',zh:'ㄊㄧㄠˊ ㄌㄧˇ',meaning:'食材を料理すること。'},
+{ds:BIGBANG_LAST_DANCE,path:'raw/notes/brainstorm_20261231_213430_043.md',id:'simultaneous',hanja:'同時',ko:'동시',roman:'dongsi',ja:'同時',jr:'どうじ',tw:'同時',py:'tóngshí',zh:'ㄊㄨㄥˊ ㄕˊ',meaning:'二つ以上のことが同じ時に起こること。'},
+{ds:BIGBANG_LAST_DANCE,path:'raw/notes/brainstorm_20261231_213815_758.md',id:'world',hanja:'世界',ko:'세계',roman:'segye',ja:'世界',jr:'せかい',tw:'世界',py:'shìjiè',zh:'ㄕˋ ㄐㄧㄝˋ',meaning:'地球上の社会・全体。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20261231_213933_310.md',id:'revenge',hanja:'復讐',ko:'복수',roman:'boksu',ja:'復讐',jr:'ふくしゅう',tw:'復仇',py:'fùchóu',zh:'ㄈㄨˋ ㄔㄡˊ',meaning:'受けた害に報いようとすること。台湾華語では復仇。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20261231_214300_880.md',id:'preferential',hanja:'優先的',ko:'우선적',roman:'useonjeok',ja:'優先的',jr:'ゆうせんてき',tw:'優先的',py:'yōuxiānde',zh:'ㄧㄡ ㄒㄧㄢ ㄉㄜ˙',meaning:'他より先に扱う性質・様子。'}
+];
+for(const w of brainstormSync){const d=w.ds;d.sources=d.sources||[];if(!d.sources.includes(w.path))d.sources.push(w.path);d.branches=d.branches||[];d.branches.push([w.id,`${w.ko}・${w.hanja}`]);d.nodes=d.nodes||[];d.edges=d.edges||[];const y=900+d.branches.length*70;for(const n of [{id:`${w.id}-sync-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y,branch:w.id,description:w.meaning,rules:['語彙比較。直接借用経路・個別の中古中国語再構音は未確認。'],cognates:[w.ja,w.tw]},{id:`${w.id}-sync-hanja`,label:`${w.hanja}\n漢字語・意味`,stage:1,y,branch:w.id,description:`${w.meaning} 字源は未確認。`,rules:['共有漢字は直接借用経路を意味しない。'],cognates:[w.hanja]},{id:`${w.id}-sync-ko`,label:`韓国語【韓国漢字音】\n${w.ko} ${w.roman}`,stage:2,y,branch:w.id,description:`${w.ko}（${w.hanja}）。`,rules:[`【韓国漢字音】${w.roman}。`],cognates:[w.hanja]},{id:`${w.id}-sync-ja`,label:`日本語【漢字語】\n${w.ja} ${w.jr}`,stage:3,y,branch:w.id,description:`${w.ja}（${w.jr}）。字ごとの音層を一律には断定しない。`,rules:['熟語例としての語全体の読み。'],cognates:[w.hanja]},{id:`${w.id}-sync-tw`,label:`台湾華語【現代標準音】\n${w.py} / ${w.zh}`,stage:4,y,branch:w.id,description:`${w.tw}。`,rules:[`【台湾華語音（現代標準音）】${w.py} / ${w.zh}。`],cognates:[w.hanja]}])d.nodes.push(n);d.edges.push({from:`${w.id}-sync-root`,to:`${w.id}-sync-hanja`,label:'語形・意味',branch:w.id},{from:`${w.id}-sync-hanja`,to:`${w.id}-sync-ko`,label:'韓国漢字音',branch:w.id},{from:`${w.id}-sync-hanja`,to:`${w.id}-sync-ja`,label:'日本語',branch:w.id},{from:`${w.id}-sync-hanja`,to:`${w.id}-sync-tw`,label:'台湾華語',branch:w.id});d.characterCards=d.characterCards||[];for(const ch of [...new Set([...w.hanja])]){let c=d.characterCards.find(x=>x.character===ch);if(!c){c={character:ch,core:'字源と単字のコアイメージは未確認。',ja:'字音分類は語例ごとに確認。',ko:'韓国漢字音は語例を参照。',tw:'台湾華語音は語例を参照。',relatedWords:[],mapTerms:[]};d.characterCards.push(c)}c.relatedWords=[...new Set([...(c.relatedWords||[]),`${w.ko} (${w.hanja})`])];c.mapTerms=c.mapTerms||[];for(const t of [{language:'ja',term:w.ja,reading:w.jr},{language:'ko',hangul:w.ko,hanja:w.hanja,reading:w.roman},{language:'tw',term:w.tw,reading:w.py}]){const k=t.language==='ko'?`${t.hangul}|${t.hanja}`:`${t.term}|${t.reading}`;if(!c.mapTerms.some(x=>(x.language==='ko'?`${x.hangul}|${x.hanja}`:`${x.term}|${x.reading}`)===k))c.mapTerms.push(t)}}d.collocations=d.collocations||[];}
+const brainstormPracticeRows=[
+['overwhelming','압도적 승리','을/를','을','거두다','압도적 승리를 거두다','압도적 승리를 거둬요','압도적 승리를 거뒀어요','압도적 승리를 거둔 팀','우리 팀은 큰 점수 차로 ___ .','압도적 승리를 거뒀어요','기억에 남는 승리나 성과를 써 보세요.','stadium victory team'],
+['moral-heart','도덕심','이/가','이','강하다','도덕심이 강하다','도덕심이 강해요','도덕심이 강했어요','도덕심이 강한 사람','그 사람은 ___ .','도덕심이 강해요','정직하게 행동한 경험을 써 보세요.','honest person classroom'],
+['effort','노력','을/를','을','기울이다','노력을 기울이다','노력을 기울여요','노력을 기울였어요','노력을 기울인 목표','시험을 위해 많은 ___ .','노력을 기울였어요','노력해서 이룬 목표를 써 보세요.','studying desk notebook'],
+['unexpected','의외의 결과','이/가','가','나오다','의외의 결과가 나오다','의외의 결과가 나와요','의외의 결과가 나왔어요','의외의 결과가 나온 경기','경기에서 ___ .','의외의 결과가 나왔어요','예상과 달랐던 결과를 써 보세요.','sports scoreboard surprise'],
+['except','이외의 선택','이/가','이','있다','이외의 선택이 있다','이외의 선택이 있어요','이외의 선택이 있었어요','이외의 선택이 있는 방법','이 방법 ___ ?','이외의 선택이 있어요','두 가지 이상의 방법을 비교해 써 보세요.','planning choices notebook'],
+['parking','주차장','에','에','차를 세우다','주차장에 차를 세우다','주차장에 차를 세워요','주차장에 차를 세웠어요','주차장에 세운 차','건물 뒤 ___ .','주차장에 차를 세웠어요','목적지에 도착한 상황을 써 보세요.','parking garage car'],
+['commemoration','기념하다','을/를','을','기념하다','기념일을 기념하다','기념일을 기념해요','기념일을 기념했어요','기념일을 기념하는 행사','오늘은 가족과 기념일을 ___ .','기념했어요','기억하고 싶은 기념일을 써 보세요.','family celebration cake'],
+['eating-completely','음식을 완식하다','을/를','을','완식하다','음식을 완식하다','음식을 완식해요','음식을 완식했어요','완식한 음식','배가 고파서 음식을 ___ .','완식했어요','맛있게 먹은 음식에 관해 써 보세요.','meal restaurant food'],
+['enterprise','기업','이/가','이','성장하다','기업이 성장하다','기업이 성장해요','기업이 성장했어요','성장한 기업','새로운 ___ .','기업이 성장했어요','성장하는 회사에 관해 써 보세요.','office business team'],
+['recovery','회복','이/가','이','빠르다','회복이 빠르다','회복이 빨라요','회복이 빨랐어요','회복이 빠른 사람','충분히 쉬어서 ___ .','회복이 빨랐어요','휴식 뒤 컨디션이 나아진 경험을 써 보세요.','rest recovery health'],
+['cooking','음식을 조리하다','을/를','을','조리하다','음식을 조리하다','음식을 조리해요','음식을 조리했어요','조리한 음식','저녁에 가족을 위해 음식을 ___ .','조리했어요','직접 만든 음식과 방법을 써 보세요.','cooking kitchen vegetables'],
+['simultaneous','동시에 일어나다','이/가','가','일어나다','동시에 일어나다','동시에 일어나요','동시에 일어났어요','동시에 일어난 사건','두 일이 ___ .','동시에 일어났어요','같은 시간에 일어난 일을 써 보세요.','clock busy street'],
+['world','세계','를','를','여행하다','세계를 여행하다','세계를 여행해요','세계를 여행했어요','여행하고 싶은 세계','언젠가 ___ .','세계를 여행하고 싶어요','가 보고 싶은 나라와 이유를 써 보세요.','travel map airplane'],
+['revenge','복수','를','를','꿈꾸다','복수를 꿈꾸다','복수를 꿈꿔요','복수를 꿈꿨어요','복수를 꿈꾸는 인물','소설 속 주인공은 ___ .','복수를 꿈꿔요','작품 속 인물의 선택을 설명해 보세요.','novel reading dramatic'],
+['preferential','우선적으로 처리하다','을/를','을','처리하다','일을 우선적으로 처리하다','일을 우선적으로 처리해요','일을 우선적으로 처리했어요','우선적으로 처리한 업무','급한 ___ .','일을 우선적으로 처리했어요','할 일을 순서대로 정한 경험을 써 보세요.','planner office tasks']
+];
+for(const row of brainstormPracticeRows){const [id,noun,pg,particle,predicate,base,polite,past,adnominal,prompt,answer,scenario,imageKeywords]=row;PRACTICE_IMAGE_KEYWORDS[`brainstorm-${id}`]=imageKeywords;const w=brainstormSync.find(item=>item.id===id);if(!w)continue;w.ds.collocations.push(practice(`brainstorm-${id}`,w.ko,w.hanja,w.meaning,noun,pg,particle,predicate,`${w.ko} を使う自然な連語・活用例。`,base,polite,past,adnominal,prompt,answer,scenario));}
+COLLOCATIONS=DATASETS.flatMap(dataset=>dataset.collocations||[]);
 return {PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54,BIGBANG_FXXKIT,DATASETS,CHARACTER_LIBRARY,COLLOCATIONS};
 })();
