@@ -487,5 +487,69 @@ const CHARACTER_CARD_COMPLETIONS={
 };
 for(const dataset of DATASETS)for(const card of dataset.characterCards||[]){const completion=CHARACTER_CARD_COMPLETIONS[card.character];if(completion&&/字音分類.*確認|韓国漢字音.*参照|台湾華語音.*参照/.test([card.ja,card.ko,card.tw].join(' ')))Object.assign(card,completion);}
 COLLOCATIONS=DATASETS.flatMap(dataset=>dataset.collocations||[]);
-return {PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54,BIGBANG_FXXKIT,DATASETS,CHARACTER_LIBRARY,COLLOCATIONS,corrections:[]};
+const JAN2_SYNC=[
+{ds:SINO_KOREAN,path:'raw/notes/brainstorm_20270101_200024_478.md',id:'record',hanja:'記錄',ko:'기록',roman:'girok',ja:'記録',jr:'きろく',tw:'記錄',py:'jìlù',zh:'ㄐㄧˋ ㄌㄨˋ',meaning:'書き留めた情報・記載。台湾教育部辞典で記錄の音と語義を確認。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20270101_200334_656.md',id:'future',hanja:'今後',ko:'금후',roman:'geumhu',ja:'今後',jr:'こんご',tw:'今後',py:'jīnhòu',zh:'ㄐㄧㄣ ㄏㄡˋ',meaning:'これから先。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20270101_201203_928.md',id:'excellent',hanja:'優秀',ko:'우수',roman:'usu',ja:'優秀',jr:'ゆうしゅう',tw:'優秀',py:'yōuxiù',zh:'ㄧㄡ ㄒㄧㄡˋ',meaning:'能力や品質が特にすぐれていること。'},
+{ds:BIGBANG_FXXKIT,path:'raw/notes/brainstorm_20270101_201643_538.md',id:'liaison',hanja:'連繫',ko:'연계',roman:'yeongye',ja:'連携',jr:'れんけい',tw:'連繫',py:'liánxì',zh:'ㄌㄧㄢˊ ㄒㄧˋ',meaning:'物事をつなぎ、関係づけること。日本語は「連携」、韓国語は「連繫」の漢字表記を用いる。台湾教育部辞典で連繫 liánxì を確認。'},
+{ds:BIGBANG_FXXKIT,path:'raw/notes/brainstorm_20270101_201711_275.md',id:'chain',hanja:'連鎖',ko:'연쇄',roman:'yeonswae',ja:'連鎖',jr:'れんさ',tw:'連鎖',py:'liánsuǒ',zh:'ㄌㄧㄢˊ ㄙㄨㄛˇ',meaning:'複数の事柄が鎖のようにつながること。'},
+{ds:BIGBANG_STUDIO54,path:'raw/notes/brainstorm_20270101_202020_961.md',id:'ending',hanja:'終了',ko:'종료',roman:'jongnyo',ja:'終了',jr:'しゅうりょう',tw:'終了',py:'zhōngliǎo',zh:'ㄓㄨㄥ ㄌㄧㄠˇ',meaning:'物事が終わること。台湾華語では終了も辞書語だが、日常の「終わる」は結束 jiéshù が自然。'},
+{ds:BIGBANG_STUDIO54,path:'raw/notes/brainstorm_20270101_203836_036.md',id:'planning',hanja:'企劃',ko:'기획',roman:'gihoek',ja:'企画',jr:'きかく',tw:'企劃',py:'qǐhuà',zh:'ㄑㄧˇ ㄏㄨㄚˋ',meaning:'計画を立て、実施内容を組み立てること。日本語字体は企画。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20270101_204633_588.md',id:'cooperation',hanja:'協力',ko:'협력',roman:'hyeomnyeok',ja:'協力',jr:'きょうりょく',tw:'協力',py:'xiélì',zh:'ㄒㄧㄝˊ ㄌㄧˋ',meaning:'力を合わせて物事にあたること。台湾教育部辞典で協力 xiélì を確認。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20270101_210045_167.md',id:'advantage',hanja:'有利',ko:'유리',roman:'yuri',ja:'有利',jr:'ゆうり',tw:'有利',py:'yǒulì',zh:'ㄧㄡˇ ㄌㄧˋ',meaning:'利益や好都合があること。'},
+{ds:BIGBANG_STUDIO54,path:'raw/notes/brainstorm_20270101_210423_045.md',id:'work',hanja:'作業',ko:'작업',roman:'jageop',ja:'作業',jr:'さぎょう',tw:'作業',py:'zuòyè',zh:'ㄗㄨㄛˋ ㄧㄝˋ',meaning:'目的のために行う仕事・工程。'},
+{ds:BIGBANG_STUDIO54,path:'raw/notes/brainstorm_20270101_210448_676.md',id:'distance',hanja:'距離',ko:'거리',roman:'geori',ja:'距離',jr:'きょり',tw:'距離',py:'jùlí',zh:'ㄐㄩˋ ㄌㄧˊ',meaning:'二点間の隔たり。'},
+{ds:BIGBANG_STUDIO54,path:'raw/notes/brainstorm_20270101_210714_517.md',id:'correct-answer',hanja:'正答',ko:'정답',roman:'jeongdap',ja:'正解',jr:'せいかい',tw:'正解',py:'zhèngjiě',zh:'ㄓㄥˋ ㄐㄧㄝˇ',meaning:'問いに対する正しい答え。韓国語は正答、日本語・台湾華語は正解。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20270101_211748_585.md',id:'party',hanja:'一行',ko:'일행',roman:'ilhaeng',ja:'一行',jr:'いっこう',tw:'一行',py:'yīxíng',zh:'ㄧ ㄒㄧㄥˊ',meaning:'連れ立って行動する一団。日本語の「一行」は文脈により一団または文章の一行を指す。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20270101_212030_324.md',id:'temporary',hanja:'一時的',ko:'일시적',roman:'ilsijeok',ja:'一時的',jr:'いちじてき',tw:'一時性',py:'yīshíxìng',zh:'ㄧ ㄕˊ ㄒㄧㄥˋ',meaning:'限られた期間だけ続くさま。台湾華語では一時性的・暫時的などが自然。'},
+{ds:BIGBANG_LOSER,path:'raw/notes/brainstorm_20270101_212217_650.md',id:'comparatively',hanja:'比較的',ko:'비교적',roman:'bigyojeok',ja:'比較的',jr:'ひかくてき',tw:'比較',py:'bǐjiào',zh:'ㄅㄧˇ ㄐㄧㄠˋ',meaning:'他と比べた程度を表す。台湾華語では副詞の比較 bǐjiào が自然。'},
+{ds:SINO_KOREAN,path:'raw/notes/essay_20270101_094733.md',id:'essay-freedom',hanja:'自由',ko:'자유',roman:'jayu',ja:'自由',jr:'じゆう',tw:'自由',py:'zìyóu',zh:'ㄗˋ ㄧㄡˊ',meaning:'作文添削データの出典。'},
+{ds:SINO_KOREAN,path:'raw/notes/essay_20270101_095709.md',id:'essay-ambition-a',hanja:'欲心',ko:'욕심',roman:'yoksim',ja:'欲',jr:'よく',tw:'慾望',py:'yùwàng',zh:'ㄩˋ ㄨㄤˋ',meaning:'作文添削データの出典。'},
+{ds:SINO_KOREAN,path:'raw/notes/essay_20270101_095721.md',id:'essay-ambition-b',hanja:'欲心',ko:'욕심',roman:'yoksim',ja:'欲',jr:'よく',tw:'慾望',py:'yùwàng',zh:'ㄩˋ ㄨㄤˋ',meaning:'作文添削データの出典。'}
+];
+for(const w of JAN2_SYNC){const d=w.ds;d.sources=d.sources||[];if(!d.sources.includes(w.path))d.sources.push(w.path);if(w.id.startsWith('essay-'))continue;const y=1300+d.nodes.length*2;d.branches.push([w.id,`${w.ko}・${w.hanja}`]);d.nodes.push({id:`${w.id}-sync-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y,branch:w.id,description:w.meaning,rules:['三言語の語彙対応。共有漢字は直接借用経路を示さない。'],cognates:[w.ja,w.tw]},{id:`${w.id}-sync-hanja`,label:`${w.hanja}\n語義・表記`,stage:1,y,branch:w.id,description:w.meaning,rules:['字源・個別の中古中国語再構音は未確認。'],cognates:[w.hanja]},{id:`${w.id}-sync-ko`,label:`韓国語【韓国漢字音】\n${w.ko} ${w.roman}`,stage:2,y,branch:w.id,description:`${w.ko}（${w.hanja}）。`,rules:[`【韓国漢字音】${w.roman}。`],cognates:[w.hanja]},{id:`${w.id}-sync-ja`,label:`日本語【漢字語】\n${w.ja} ${w.jr}`,stage:3,y,branch:w.id,description:`${w.ja}（${w.jr}）。`,rules:['語全体の読みを示す。'],cognates:[w.hanja]},{id:`${w.id}-sync-tw`,label:`台湾華語【現代標準音】\n${w.py} / ${w.zh}`,stage:4,y,branch:w.id,description:`${w.tw}。`,rules:[`【台湾華語音（現代標準音）】${w.py} / ${w.zh}。`],cognates:[w.hanja]});d.edges.push({from:`${w.id}-sync-root`,to:`${w.id}-sync-hanja`,label:'語義・表記',branch:w.id},{from:`${w.id}-sync-hanja`,to:`${w.id}-sync-ko`,label:'韓国漢字音',branch:w.id},{from:`${w.id}-sync-hanja`,to:`${w.id}-sync-ja`,label:'日本語',branch:w.id},{from:`${w.id}-sync-hanja`,to:`${w.id}-sync-tw`,label:'台湾華語',branch:w.id});d.characterCards=d.characterCards||[];for(const ch of [...new Set([...w.hanja])]){let c=d.characterCards.find(x=>x.character===ch);if(!c){c={character:ch,core:'成り立ちの詳細と単字のコアイメージは未確認。',ja:`【漢字音】熟語例 ${w.ja}（${w.jr}）。`,ko:`韓国漢字音。熟語例 ${w.ko}（${w.hanja}）、音節分類は未確認。`,tw:`台湾華語音。熟語例 ${w.tw}（${w.py} / ${w.zh}）。`,relatedWords:[],mapTerms:[]};d.characterCards.push(c)}c.relatedWords=[...new Set([...(c.relatedWords||[]),`${w.ko} (${w.hanja})`])];c.mapTerms=c.mapTerms||[];for(const t of [{language:'ja',term:w.ja,reading:w.jr},{language:'ko',hangul:w.ko,hanja:w.hanja,reading:w.roman},{language:'tw',term:w.tw,reading:w.py}]){const k=t.language==='ko'?`${t.hangul}|${t.hanja}`:`${t.term}|${t.reading}`;if(!c.mapTerms.some(x=>(x.language==='ko'?`${x.hangul}|${x.hanja}`:`${x.term}|${x.reading}`)===k))c.mapTerms.push(t)}}}
+const JAN2_CARD_READINGS={
+'記':['【漢音】キ（記録）','기 gi（기록・記錄）','jì / ㄐㄧˋ（記錄 jìlù）'],'錄':['【漢音】ロク（記録）','록 rok（기록・記錄）','lù / ㄌㄨˋ（記錄 jìlù）'],
+'今':['【漢音】コン（今後）','금 geum（금후・今後）','jīn / ㄐㄧㄣ（今後 jīnhòu）'],'後':['【漢音】ゴ（今後）','후 hu（금후・今後）','hòu / ㄏㄡˋ（今後 jīnhòu）'],
+'優':['【漢音】ユウ（優秀）','우 u（우수・優秀）','yōu / ㄧㄡ（優秀 yōuxiù）'],'秀':['【漢音】シュウ（優秀）','수 su（우수・優秀）','xiù / ㄒㄧㄡˋ（優秀 yōuxiù）'],
+'連':['【漢音】レン（連携・連鎖）','련/연 ryeon/yeon（연계・連繫）','lián / ㄌㄧㄢˊ（連繫 liánxì）'],'繫':['【漢音】ケイ（連繫）','계 gye（연계・連繫）','xì / ㄒㄧˋ（連繫 liánxì）'],'鎖':['【漢音】サ（連鎖）','쇄 swae（연쇄・連鎖）','suǒ / ㄙㄨㄛˇ（連鎖 liánsuǒ）'],
+'終':['【漢音】シュウ（終了）','종 jong（종료・終了）','zhōng / ㄓㄨㄥ（終了 zhōngliǎo）'],'了':['【漢音】リョウ（終了）','료 ryo（종료・終了）','liǎo / ㄌㄧㄠˇ（終了 zhōngliǎo）'],
+'企':['【漢音】キ（企画）','기 gi（기획・企劃）','qǐ / ㄑㄧˇ（企劃 qǐhuà）'],'劃':['【漢音】カク（企画）','획 hoek（기획・企劃）','huà / ㄏㄨㄚˋ（企劃 qǐhuà）'],
+'協':['【漢音】キョウ（協力）','협 hyeop（협력・協力）','xié / ㄒㄧㄝˊ（協力 xiélì）'],'力':['【漢音】リョク（協力）','력/역 ryeok/yeok（협력・協力）','lì / ㄌㄧˋ（協力 xiélì）'],
+'有':['【漢音】ユウ（有利）','유 yu（유리・有利）','yǒu / ㄧㄡˇ（有利 yǒulì）'],'利':['【漢音】リ（有利）','리 ri（유리・有利）','lì / ㄌㄧˋ（有利 yǒulì）'],
+'作':['【漢音】サク（作業）','작 jak（작업・作業）','zuò / ㄗㄨㄛˋ（作業 zuòyè）'],'業':['【漢音】ギョウ（作業）','업 eop（작업・作業）','yè / ㄧㄝˋ（作業 zuòyè）'],
+'距':['【漢音】キョ（距離）','거 geo（거리・距離）','jù / ㄐㄩˋ（距離 jùlí）'],'離':['【漢音】リ（距離）','리 ri（거리・距離）','lí / ㄌㄧˊ（距離 jùlí）'],
+'正':['【漢音】セイ（正解・正答）','정 jeong（정답・正答）','zhèng / ㄓㄥˋ（正解 zhèngjiě）'],'答':['【漢音】トウ（正答）','답 dap（정답・正答）','dá / ㄉㄚˊ（問答 wèndá）'],
+'一':['【漢音】イチ（一般）。一行は慣用的に「いっこう」','일 il（一時的・一行）','yī / ㄧ（一時性 yīshíxìng）'],'行':['【漢音】コウ（行列）。一行は「いっこう」','행 haeng（일행・一行）','xíng / ㄒㄧㄥˊ（一行 yīxíng）'],
+'時':['【漢音】ジ（一時的）','시 si（일시적・一時的）','shí / ㄕˊ（一時性 yīshíxìng）'],'的':['【漢音】テキ（比較的）','적 jeok（비교적・比較的）','de / ㄉㄜ˙（比較的 bǐjiào de）'],
+'比':['【漢音】ヒ（比較）','비 bi（비교・比較）','bǐ / ㄅㄧˇ（比較 bǐjiào）'],'較':['【漢音】カク（比較）','교 gyo（비교・比較）','jiào / ㄐㄧㄠˋ（比較 bǐjiào）']
+};
+for(const d of [SINO_KOREAN,BIGBANG_LOSER,BIGBANG_FXXKIT,BIGBANG_STUDIO54])for(const card of d.characterCards||[])if(JAN2_CARD_READINGS[card.character]){const [ja,ko,tw]=JAN2_CARD_READINGS[card.character];card.ja=ja;card.ko=ko;card.tw=tw}
+SINO_KOREAN.references=[...(SINO_KOREAN.references||[]),['台灣教育部《重編國語辭典修訂本》「記錄」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=88669']];
+BIGBANG_FXXKIT.references=[...(BIGBANG_FXXKIT.references||[]),['台灣教育部《重編國語辭典修訂本》「連繫」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=64018']];
+BIGBANG_LOSER.references=[...(BIGBANG_LOSER.references||[]),['台灣教育部《重編國語辭典修訂本》「協力」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=105900']];
+BIGBANG_STUDIO54.references=[...(BIGBANG_STUDIO54.references||[]),['台灣教育部《重編國語辭典修訂本》「終了」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=120233']];
+const JAN2_PRACTICE=[
+['record','기록을 남기다','기록','을','남기다','기록을 남기다','기록을 남겨요','기록을 남겼어요','기록을 남긴 내용','회의 내용을 ___ .','기록을 남겼어요','기억해 둘 일을 써 보세요.','meeting notes notebook'],
+['future','앞으로의 계획','계획','을','세우다','앞으로의 계획을 세우다','앞으로의 계획을 세워요','앞으로의 계획을 세웠어요','앞으로의 계획을 세운 사람','새해를 앞두고 ___ .','앞으로의 계획을 세웠어요','앞으로 할 일을 써 보세요.','calendar planning desk'],
+['excellent','우수한 성적','성적','을','받다','우수한 성적을 받다','우수한 성적을 받아요','우수한 성적을 받았어요','우수한 성적을 받은 학생','그 학생은 ___ .','우수한 성적을 받았어요','잘 해낸 일을 써 보세요.','student report card'],
+['liaison','연계가 되다','연계','가','되다','기관 간 연계가 되다','기관 간 연계가 돼요','기관 간 연계가 됐어요','기관 간 연계가 된 사업','두 기관은 ___ .','기관 간 연계가 돼요','함께 진행하는 일을 써 보세요.','team planning connection'],
+['chain','연쇄 반응이 일어나다','반응','이','일어나다','연쇄 반응이 일어나다','연쇄 반응이 일어나요','연쇄 반응이 일어났어요','연쇄 반응이 일어난 상황','작은 변화 뒤에 ___ .','연쇄 반응이 일어났어요','연이어 일어난 일을 써 보세요.','domino chain reaction'],
+['ending','작업을 종료하다','작업','을','종료하다','작업을 종료하다','작업을 종료해요','작업을 종료했어요','종료한 작업','저녁에 ___ .','작업을 종료했어요','끝낸 일을 써 보세요.','computer work finish'],
+['planning','행사를 기획하다','행사','를','기획하다','행사를 기획하다','행사를 기획해요','행사를 기획했어요','기획한 행사','친구들과 ___ .','행사를 기획했어요','준비하고 싶은 행사를 써 보세요.','event planning friends'],
+['cooperation','서로 협력하다','서로','가','협력하다','서로 협력하다','서로 협력해요','서로 협력했어요','서로 협력한 팀','우리는 ___ .','서로 협력했어요','힘을 합친 경험을 써 보세요.','teamwork group project'],
+['advantage','유리한 조건','조건','이','유리하다','조건이 유리하다','조건이 유리해요','조건이 유리했어요','조건이 유리한 상황','이번에는 우리에게 ___ .','조건이 유리했어요','유리했던 상황을 써 보세요.','sports advantage team'],
+['work','작업을 마치다','작업','을','마치다','작업을 마치다','작업을 마쳐요','작업을 마쳤어요','마친 작업','오늘 안에 ___ .','작업을 마쳤어요','오늘 끝낸 일을 써 보세요.','work desk finished'],
+['distance','거리가 멀다','거리','가','멀다','거리가 멀다','거리가 멀어요','거리가 멀었어요','거리가 먼 장소','집에서 학교까지 ___ .','거리가 멀어요','자주 가는 곳까지의 거리를 써 보세요.','road distance travel'],
+['correct-answer','정답을 맞히다','정답','을','맞히다','정답을 맞히다','정답을 맞혀요','정답을 맞혔어요','정답을 맞힌 문제','퀴즈에서 ___ .','정답을 맞혔어요','풀었던 문제를 써 보세요.','quiz answer classroom'],
+['party','일행과 함께 가다','일행','과','함께 가다','일행과 함께 가다','일행과 함께 가요','일행과 함께 갔어요','일행과 함께 간 사람','여행할 때 ___ .','일행과 함께 갔어요','누구와 함께한 여행인지 써 보세요.','travel group walking'],
+['temporary','일시적인 변화','변화','가','생기다','일시적인 변화가 생기다','일시적인 변화가 생겨요','일시적인 변화가 생겼어요','일시적인 변화가 생긴 이유','날씨 때문에 ___ .','일시적인 변화가 생겼어요','잠깐 달라졌던 일을 써 보세요.','weather temporary change'],
+['comparatively','비교적 간단하다','비교적','으로','간단하다','비교적 간단하다','비교적 간단해요','비교적 간단했어요','비교적 간단한 방법','이 문제는 ___ .','비교적 간단해요','쉽거나 어려웠던 일을 비교해 써 보세요.','simple task comparison']
+];
+for(const row of JAN2_PRACTICE){const [id,phrase,noun,pg,pred,base,polite,past,adn,prompt,answer,scenario,imageKeywords]=row;const w=JAN2_SYNC.find(x=>x.id===id);const p=practice(`jan2-${id}`,phrase,noun,phrase,noun,pg,pg,pred,`${phrase} を使う自然な連語。`,base,polite,past,adn,prompt,answer,scenario);p.imageKeywords=imageKeywords.split(' ').join(', ');w.ds.collocations.push(p)}
+for(const [a,b,reason] of [[SINO_KOREAN,BIGBANG_LOSER,'漢字語を構成する文字が重複し、日本語・韓国語・台湾華語の語彙対応を並べて比較できる。'],[BIGBANG_LOSER,BIGBANG_FXXKIT,'「連」など共有漢字を含む漢字語を別資料間で比較できる。'],[BIGBANG_LOSER,BIGBANG_STUDIO54,'「後」など共有漢字を含む語彙の三言語対応を比較できる。'],[BIGBANG_FXXKIT,BIGBANG_STUDIO54,'共有する漢字「作・業・連」などを含む語彙を資料横断で比較できる。']]){if(!a.relatedTrees.some(x=>x.id===b.id))a.relatedTrees.push({id:b.id,label:b.name,reason});if(!b.relatedTrees.some(x=>x.id===a.id))b.relatedTrees.push({id:a.id,label:a.name,reason})}
+if(!BIGBANG_LOSER.sources.includes('raw/notes/brainstorm_20270101_210105_500.md'))BIGBANG_LOSER.sources.push('raw/notes/brainstorm_20270101_210105_500.md');
+SINO_KOREAN.notes=(SINO_KOREAN.notes||'')+' 2027-01-01追加: 記録（기록・記錄）を統合。作文添削依頼は corrections に保存。';
+const JAN2_CORRECTIONS=[{essayId:'essay_20270101_094733_101',rating:'文法は正しい。抗議活動の意味では「데모」より「시위」が明確。',natural:'시위에 참여해 자유를 얻었어요.（デモに参加して自由を得ました。）',tip:'「데모」も使われますが、抗議・デモ行進なら「시위」が一般的です。「시위에 참여하다」で「デモに参加する」。過去の経験なので 얻어요 より 얻었어요 が自然です。'},{essayId:'essay_20270101_095709_732',rating:'意味は伝わる。スペルと文の組み立てを直すと自然。',natural:'이 가족은 새 집을 사려는 욕심이 있어요.（この家族には新しい家を買いたいという欲があります。）',tip:'「세로운」ではなく「새로운」です。ここでは「새 집」（新しい家）が自然。「욕심은 … 거예요」より「… 욕심이 있어요」とすると、欲しい対象がはっきりします。'},{essayId:'essay_20270101_095721_269',rating:'意味は伝わる。スペルと文の組み立てを直すと自然。',natural:'이 가족은 새 집을 사려는 욕심이 있어요.（この家族には新しい家を買いたいという欲があります。）',tip:'「세로운」ではなく「새로운」です。ここでは「새 집」（新しい家）が自然。「욕심은 … 거예요」より「… 욕심이 있어요」とすると、欲しい対象がはっきりします。'}];
+return {PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54,BIGBANG_FXXKIT,DATASETS,CHARACTER_LIBRARY,COLLOCATIONS:DATASETS.flatMap(dataset=>dataset.collocations||[]),corrections:JAN2_CORRECTIONS};
 })();
