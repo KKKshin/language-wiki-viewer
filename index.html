@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <title>語源系統樹ビューア</title>
 <style>
 :root{color-scheme:light;--ink:#182638;--muted:#5b6b7f;--paper:#f4f7fb;--panel:#fff;--line:#d9e1eb;--blue:#2357a6;--orange:#e68122;--teal:#087f82;--shadow:0 10px 30px #19324c14}
@@ -149,8 +150,7 @@ $('#dataset').addEventListener('change',e=>activateDataset(e.target.value));docu
 function savePracticeState(){try{localStorage.setItem('language-wiki:practice:progress',JSON.stringify(practiceState))}catch{}}
 function getWritingMap(){try{const value=JSON.parse(localStorage.getItem('language-wiki:practice:writings')||'{}');return value&&typeof value==='object'?value:{}}catch{return {}}}
 let photoRequestSequence=0;const photoCycles=new Map();
-function selectNextCommonsUrl(urls,cycle){let candidates=urls.filter(url=>!cycle.seen.has(url));if(!candidates.length){cycle.seen.clear();candidates=[...urls]}if(candidates.length>1)candidates=candidates.filter(url=>url!==cycle.last);const selected=candidates[Math.floor(Math.random()*candidates.length)];cycle.seen.add(selected);cycle.last=selected;return selected}
-function loadCommonsImage(image,url,requestId){return new Promise(resolve=>{let settled=false;const finish=loaded=>{if(settled)return;settled=true;clearTimeout(timer);resolve(loaded&&requestId===photoRequestSequence)};const timer=setTimeout(()=>finish(false),15000);image.onload=()=>finish(true);image.onerror=()=>finish(false);image.src=url})}
+function selectNextCommonsUrl(urls,cycle){let candidates=urls.filter(url=>!cycle.seen.has(url));if(!candidates.length){cycle.seen.clear();candidates=[...urls]}if(candidates.length>1)candidates=candidates.filter(url=>url!==cycle.last);const selected=candidates[Math.floor(Math.random()*candidates.length)];if(selected){cycle.seen.add(selected);cycle.last=selected}return selected}
 async function refreshSituationPhoto(item){
  if(!item)return;
  const image=$('#situationPhoto'),fallback=$('#situationFallback'),status=$('#photoStatus'),credit=$('#photoCredit'),keywords=(item.imageKeywords||'daily life,people').split(',').map(word=>word.trim()).filter(Boolean);
@@ -158,26 +158,22 @@ async function refreshSituationPhoto(item){
  const requestId=++photoRequestSequence,cycle=photoCycles.get(item.id)||{keyword:0,seen:new Set(),last:''};photoCycles.set(item.id,cycle);
  const keyword=keywords[cycle.keyword++%keywords.length];$('#situationFallbackTitle').textContent=`${item.word} · ${keyword}`;status.textContent=`Wikimedia Commonsで「${keyword}」の写真を検索中…`;fallback.hidden=true;credit.hidden=true;
  try{
-  const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:`filetype:bitmap ${keyword}`,gsrnamespace:'6',gsrlimit:'15',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'800',format:'json',origin:'*'}),response=await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`,{headers:{Accept:'application/json'}});
+  const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:`filetype:bitmap ${keyword}`,gsrnamespace:'6',gsrlimit:'15',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'640',format:'json',origin:'*'}),response=await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`,{headers:{Accept:'application/json'}});
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const data=await response.json();if(requestId!==photoRequestSequence)return;if(data.error)throw new Error(data.error.info||data.error.code||'Commons API error');
-  const pages=Object.values(data.query?.pages||{}),entries=pages.map(page=>{const info=page.imageinfo?.[0];return info?{url:info.thumburl||info.url,title:String(page.title||'Wikimedia Commons').replace(/^File:/,''),pageUrl:info.descriptionurl||info.url,artist:info.extmetadata?.Artist?.value,license:info.extmetadata?.LicenseShortName?.value}:null}).filter(entry=>entry?.url),urls=entries.map(entry=>entry.url);
+  const pages=Object.values(data.query?.pages||{}),entries=pages.map(page=>{const info=page.imageinfo?.[0];return info?.thumburl?{url:info.thumburl,title:String(page.title||'Wikimedia Commons').replace(/^File:/,''),pageUrl:info.descriptionurl,artist:info.extmetadata?.Artist?.value,license:info.extmetadata?.LicenseShortName?.value}:null}).filter(Boolean),urls=entries.map(entry=>entry.url);
   if(!urls.length){image.hidden=true;fallback.hidden=false;status.textContent=`「${keyword}」の写真が見つからないため、練習用カードを表示しています。`;return}
-  const ordered=[];while(ordered.length<urls.length){const next=selectNextCommonsUrl(urls,cycle);if(!next||ordered.includes(next))break;ordered.push(next)}
-  for(let index=0;index<ordered.length;index++){
+  let attempts=0,maxAttempts=Math.min(urls.length,4),loadTimer=0,candidateToken=0;
+  const tryNext=()=>{
    if(requestId!==photoRequestSequence)return;
-   const url=ordered[index];status.textContent=`写真を読み込み中… (${index+1}/${ordered.length})`;
-   if(await loadCommonsImage(image,url,requestId)){
-    image.hidden=false;fallback.hidden=true;image.alt=`${item.scenario} — ${keyword} — Wikimedia Commons`;
-    const source=entries.find(entry=>entry.url===url),plain=value=>value?new DOMParser().parseFromString(String(value),'text/html').body.textContent.trim():'';
-    credit.href=source?.pageUrl||url;credit.textContent=`出典: ${source?.title||'Wikimedia Commons'}${plain(source?.artist)?` · ${plain(source.artist)}`:''}${plain(source?.license)?` · ${plain(source.license)}`:''}`;credit.hidden=false;
-    status.textContent=`写真: ${keyword} · Wikimedia Commons`;return
-   }
-  }
-  if(requestId===photoRequestSequence){image.hidden=true;credit.hidden=true;status.textContent='写真を読み込めませんでした。もう一度「別の写真で練習する」を押してください。'}
+   const url=selectNextCommonsUrl(urls,cycle);if(!url||attempts>=maxAttempts){image.hidden=true;credit.hidden=true;fallback.hidden=false;status.textContent='写真を開けなかったため、練習用カードを表示しています。';return}
+   attempts++;const token=++candidateToken,source=entries.find(entry=>entry.url===url);image.alt=`${item.scenario} — ${keyword} — Wikimedia Commons`;image.hidden=false;status.textContent='写真を読み込み中…';
+   const failed=()=>{if(requestId!==photoRequestSequence||token!==candidateToken)return;clearTimeout(loadTimer);tryNext()};
+   image.onload=()=>{if(requestId!==photoRequestSequence||token!==candidateToken)return;clearTimeout(loadTimer);fallback.hidden=true;credit.href=source?.pageUrl||url;const plain=value=>value?new DOMParser().parseFromString(String(value),'text/html').body.textContent.trim():'';credit.textContent=`出典: ${source?.title||'Wikimedia Commons'}${plain(source?.artist)?` · ${plain(source.artist)}`:''}${plain(source?.license)?` · ${plain(source.license)}`:''}`;credit.hidden=false;status.textContent=`写真: ${keyword} · Wikimedia Commons`};image.onerror=failed;loadTimer=setTimeout(failed,3000);image.src=url;
+  };
+  tryNext();
  }catch(error){if(requestId===photoRequestSequence){image.hidden=true;credit.hidden=true;status.textContent=`写真検索に接続できませんでした（${error.message}）。再取得できます。`}}
-}
-function setupExpressionChips(){const target=$('#expressionChips');for(const word of ['너무','결국','점점','항상','절대','그래서','특히'])target.append(makeWordButton(word,()=>insertAtCursor(word+' '),'expression-chip'))}function practiceItem(id){return COLLOCATIONS.find(item=>item.id===id)}
+}function setupExpressionChips(){const target=$('#expressionChips');for(const word of ['너무','결국','점점','항상','절대','그래서','특히'])target.append(makeWordButton(word,()=>insertAtCursor(word+' '),'expression-chip'))}function practiceItem(id){return COLLOCATIONS.find(item=>item.id===id)}
 function getReviewItems(){return COLLOCATIONS.filter(item=>{const state=practiceState[item.id];return !state||!state.attempts||state.everWrong||!state.step2Correct})}
 function refreshPracticeCounts(){const reviewed=getReviewItems().length;$('#practiceTotal').textContent=`${COLLOCATIONS.length}問`;$('#practiceReviewCount').textContent=`復習 ${reviewed}`}
 function recordPracticeAnswer(item,correct,step){const state=practiceState[item.id]||(practiceState[item.id]={attempts:0,everWrong:false,correct:false,step2Correct:false});state.attempts=(state.attempts||0)+1;if(!correct)state.everWrong=true;else if(step===1)state.correct=true;savePracticeState();refreshPracticeCounts()}
