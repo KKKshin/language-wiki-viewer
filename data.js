@@ -441,5 +441,5 @@ const brainstormPracticeRows=[
 ];
 for(const row of brainstormPracticeRows){const [id,noun,pg,particle,predicate,base,polite,past,adnominal,prompt,answer,scenario,imageKeywords]=row;PRACTICE_IMAGE_KEYWORDS[`brainstorm-${id}`]=imageKeywords;const w=brainstormSync.find(item=>item.id===id);if(!w)continue;w.ds.collocations.push(practice(`brainstorm-${id}`,w.ko,w.hanja,w.meaning,noun,pg,particle,predicate,`${w.ko} を使う自然な連語・活用例。`,base,polite,past,adnominal,prompt,answer,scenario));}
 COLLOCATIONS=DATASETS.flatMap(dataset=>dataset.collocations||[]);
-return {PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54,BIGBANG_FXXKIT,DATASETS,CHARACTER_LIBRARY,COLLOCATIONS};
+return {PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54,BIGBANG_FXXKIT,DATASETS,CHARACTER_LIBRARY,COLLOCATIONS,corrections:[]};
 })();
