@@ -160,7 +160,7 @@ async function refreshSituationPhoto(item){
  try{
   const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:`filetype:bitmap ${keyword}`,gsrnamespace:'6',gsrlimit:'15',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'800',format:'json',origin:'*'}),response=await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`,{headers:{Accept:'application/json'}});
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
-  const data=await response.json();if(requestId!==photoRequestSequence)return;
+  const data=await response.json();if(requestId!==photoRequestSequence)return;if(data.error)throw new Error(data.error.info||data.error.code||'Commons API error');
   const pages=Object.values(data.query?.pages||{}),entries=pages.map(page=>{const info=page.imageinfo?.[0];return info?{url:info.thumburl||info.url,title:String(page.title||'Wikimedia Commons').replace(/^File:/,''),pageUrl:info.descriptionurl||info.url,artist:info.extmetadata?.Artist?.value,license:info.extmetadata?.LicenseShortName?.value}:null}).filter(entry=>entry?.url),urls=entries.map(entry=>entry.url);
   if(!urls.length){image.hidden=true;fallback.hidden=false;status.textContent=`「${keyword}」の写真が見つからないため、練習用カードを表示しています。`;return}
   const ordered=[];while(ordered.length<urls.length){const next=selectNextCommonsUrl(urls,cycle);if(!next||ordered.includes(next))break;ordered.push(next)}
