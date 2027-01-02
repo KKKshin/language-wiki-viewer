@@ -266,9 +266,9 @@ const BIGBANG_STUDIO54={
  id:'bigbang-studio54-sino-words',group:'kanji',name:'T.O.P「Studio54」：漢字語とブレスト語',title:'T.O.P「완전미쳤어! (Studio54)」から拾った漢字語',subtitle:'歌詞本文は載せず、漢字語とブレストメモの語彙を比較。語形の共通性は直接借用経路を示しません。',
  stages:['漢字語の表記','比較の基準','韓国漢字音','日本語','台湾華語'],
  branches:[['all','すべての語'],...STUDIO54_WORDS.map(w=>[w.id,`${w.ko}・${w.hanja}`]),['perfect','완벽・完璧'],['solution','해결・解決'],['understanding','요해・了解']],
- sources:['raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).html','raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).txt','raw/notes/brainstorm_20261230_145207_229.md','raw/notes/brainstorm_20261230_145330_341.md','raw/notes/brainstorm_20261230_145343_111.md'],
+ sources:['raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).html','raw/articles/T.O.P – 완전미쳤어! (Studio54) Lyrics ｜ Genius Lyrics (2026_12_29 14：23：00).txt','raw/notes/brainstorm_20261230_145207_229.md','raw/notes/brainstorm_20261230_145330_341.md','raw/notes/brainstorm_20261230_145343_111.md','raw/notes/brainstorm_20270102_083640_128.md'],
  relatedTrees:[{id:'sino-korean-lyrics',label:'韓国語の漢字語：점점・기억・욕심・자유',reason:'자유（自由）が共通語として含まれ、日韓台の漢字語を同じ形式で比較できる。'},{id:'bigbang-last-dance-sino-words',label:'BIGBANG「LAST DANCE」の漢字語比較',reason:'BIGBANG関連アーティストT.O.Pのソロ曲と比較する歌詞コーパス上の関連。語源上の共通変化を示すものではない。'},{id:'bigbang-loser-sino-words',label:'BIGBANG「LOSER」の漢字語比較',reason:'BIGBANG関連アーティストT.O.Pのソロ曲と比較する歌詞コーパス上のつながり。'}],
- notes:'歌詞本文は収録せず、確認できた漢字語15語と raw/notes の追加語を比較。完璧・解決は三言語で対応語が確認できる。了解は日本語・台湾華語で同形語が一般的だが、韓国語 요해（了解）は用例が限られる。個別の中古中国語再構音・借用年代は未確認。',
+ notes:'歌詞本文は収録せず、確認できた漢字語15語と raw/notes の追加語を比較。完璧・解決は三言語で対応語が確認できる。了解は日本語・台湾華語で同形語が一般的だが、韓国語 요해（了解）は用例が限られる。油断は日本語固有の語彙として扱い、韓国語 방심（放心）・台湾華語 疏忽 shūhū は意味上の対応語。個別の中古中国語再構音・借用年代は未確認。',
  references:[['Genius: T.O.P – Studio54','https://genius.com/Top-studio54-lyrics'],['台湾教育部「完全」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=161566&la=0&powerMode=0'],['台湾教育部「了解」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=63145&la=0&powerMode=0'],['韓国語「요해（了解）」','https://ko.wiktionary.org/wiki/%EC%9A%94%ED%95%B4'],['台湾教育部「軟膏」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=136893&la=0&powerMode=0'],['台湾教育部「解放」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=90597&q=1&word=%E6%94%BE'],['台湾教育部「自由」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=133539&ver=4'],['台湾教育部「離別」','https://dict.revised.moe.edu.tw/dictView.jsp?ID=61615&q=1&word=22']],
  nodes:STUDIO54_WORDS.flatMap(w=>[
   {id:`${w.id}-root`,label:`${w.ko}\n${w.hanja}`,stage:0,y:w.y,branch:w.id,description:`韓国語 ${w.ko}。対応する漢字表記は ${w.hanja}。`,rules:['歌詞本文ではなく語彙単位を比較。個別の借用年代は未確認。'],cognates:[w.meaning]},
@@ -551,5 +551,19 @@ for(const [a,b,reason] of [[SINO_KOREAN,BIGBANG_LOSER,'漢字語を構成する�
 if(!BIGBANG_LOSER.sources.includes('raw/notes/brainstorm_20270101_210105_500.md'))BIGBANG_LOSER.sources.push('raw/notes/brainstorm_20270101_210105_500.md');
 SINO_KOREAN.notes=(SINO_KOREAN.notes||'')+' 2027-01-01追加: 記録（기록・記錄）を統合。作文添削依頼は corrections に保存。';
 const JAN2_CORRECTIONS=[{essayId:'essay_20270101_094733_101',rating:'文法は正しい。抗議活動の意味では「데모」より「시위」が明確。',natural:'시위에 참여해 자유를 얻었어요.（デモに参加して自由を得ました。）',tip:'「데모」も使われますが、抗議・デモ行進なら「시위」が一般的です。「시위에 참여하다」で「デモに参加する」。過去の経験なので 얻어요 より 얻었어요 が自然です。'},{essayId:'essay_20270101_095709_732',rating:'意味は伝わる。スペルと文の組み立てを直すと自然。',natural:'이 가족은 새 집을 사려는 욕심이 있어요.（この家族には新しい家を買いたいという欲があります。）',tip:'「세로운」ではなく「새로운」です。ここでは「새 집」（新しい家）が自然。「욕심은 … 거예요」より「… 욕심이 있어요」とすると、欲しい対象がはっきりします。'},{essayId:'essay_20270101_095721_269',rating:'意味は伝わる。スペルと文の組み立てを直すと自然。',natural:'이 가족은 새 집을 사려는 욕심이 있어요.（この家族には新しい家を買いたいという欲があります。）',tip:'「세로운」ではなく「새로운」です。ここでは「새 집」（新しい家）が自然。「욕심은 … 거예요」より「… 욕심이 있어요」とすると、欲しい対象がはっきりします。'}];
+const YUDAN={id:'yudan',ja:'油断',jaReading:'ゆだん',ko:'방심',hanja:'放心',roman:'bangsim',tw:'疏忽',pinyin:'shūhū',zhuyin:'ㄕㄨ ㄏㄨ',meaning:'気を許して注意を怠ること。韓国語・台湾華語は意味上の対応語で、「油断」という漢字語の直訳ではない。'};
+BIGBANG_STUDIO54.branches.push(['yudan','油断・意味対応語']);
+BIGBANG_STUDIO54.nodes.push(
+ {id:'yudan-root',label:'油断\nゆだん',stage:0,y:1180,branch:'yudan',description:YUDAN.meaning,rules:['日本語固有の語彙として扱う。語源説は複数あり、油鉢の説話は有力説の一つ。'],cognates:['韓国語 방심','台湾華語 疏忽']},
+ {id:'yudan-ja',label:'日本語\n油断 ゆだん',stage:3,y:1180,branch:'yudan',description:'油断（ゆだん）。必要な注意を怠ること。',rules:['熟語例：油断大敵（ゆだんたいてき）。'],cognates:['気を許して注意を怠る']},
+ {id:'yudan-ko',label:'韓国語【意味対応】\n방심 bangsim（放心）',stage:2,y:1180,branch:'yudan',description:'韓国語 방심（放心）は気を緩めて注意を怠ること。油断の直訳語ではない。',rules:['【韓国漢字音】방심（放心）。日本語の「油断」と漢字語として同根とは確認されない。'],cognates:['부주의（不注意）']},
+ {id:'yudan-tw',label:'台湾華語【意味対応】\n疏忽 shūhū / ㄕㄨ ㄏㄨ',stage:4,y:1180,branch:'yudan',description:'疏忽は不注意・おろそかにすること。台湾華語の意味対応語。',rules:['台湾華語音（現代標準音）shūhū / ㄕㄨ ㄏㄨ。'],cognates:['粗心 cūxīn','大意 dàyi']}
+);
+BIGBANG_STUDIO54.edges.push({from:'yudan-root',to:'yudan-ja',label:'日本語語彙',branch:'yudan'},{from:'yudan-root',to:'yudan-ko',label:'意味対応',branch:'yudan'},{from:'yudan-root',to:'yudan-tw',label:'意味対応',branch:'yudan'});
+for(const card of [
+ {character:'油',core:'「水」偏と「由」を組み合わせた形声字。液体状の油を表す。',ja:'【漢音】ユ（油脂）。訓読み：あぶら（油絵）。',ko:'유 yu（유지・油脂）',tw:'yóu / ㄧㄡˊ（油脂 yóuzhī）',relatedWords:['油断（ゆだん）'],mapTerms:[{language:'ja',term:'油断',reading:'ゆだん'},{language:'ko',hangul:'방심',hanja:'放心',reading:'bangsim'},{language:'tw',term:'疏忽',reading:'shūhū'}]},
+ {character:'断',core:'新字体「断」は旧字体「斷」の略体。古い字形の細部・字源説明は未確認。',ja:'【漢音】ダン（断定・判断）。',ko:'단 dan（단정・断定）',tw:'duàn / ㄉㄨㄢˋ（斷定 duàndìng）',relatedWords:['油断（ゆだん）'],mapTerms:[{language:'ja',term:'油断',reading:'ゆだん'},{language:'ko',hangul:'방심',hanja:'放心',reading:'bangsim'},{language:'tw',term:'疏忽',reading:'shūhū'}]}
+]){const existing=BIGBANG_STUDIO54.characterCards.find(x=>x.character===card.character);if(existing)Object.assign(existing,card);else BIGBANG_STUDIO54.characterCards.push(card)}
+BIGBANG_STUDIO54.collocations.push(practice('studio-yudan-careful','방심하지 않다','방심','하지','않다','방심하지 않다','방심하지 않아요','방심하지 않았어요','방심하지 않는 사람','중요한 일을 할 때 ___ .','방심하지 않아요','실수하지 않도록 주의하는 상황을 써 보세요.','careful work focus'));BIGBANG_STUDIO54.collocations.at(-1).imageKeywords='focused work careful attention';
 return {PIE,HANZI,SINO_KOREAN,BIGBANG_LOSER,BIGBANG_LAST_DANCE,BIGBANG_STUDIO54,BIGBANG_FXXKIT,DATASETS,CHARACTER_LIBRARY,COLLOCATIONS:DATASETS.flatMap(dataset=>dataset.collocations||[]),corrections:JAN2_CORRECTIONS};
 })();
